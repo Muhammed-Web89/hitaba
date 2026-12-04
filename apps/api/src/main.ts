@@ -8,6 +8,7 @@ import { DEMO_EMAIL_DOMAIN } from './config/production-checks';
 import { PrismaService } from './prisma/prisma.service';
 
 async function bootstrap() {
+  refuseRemoteDbInDev();
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   app.enableCors({ origin: env.WEB_ORIGIN.split(',').map((o) => o.trim()).filter(Boolean), credentials: true });
   // Hız sınırı gerçek istemci IP'sine göre işlesin diye yalnızca bilinen proxy'lere güvenilir.
@@ -19,6 +20,27 @@ async function bootstrap() {
   if (env.NODE_ENV === 'production') await refuseDemoAccounts(app.get(PrismaService));
   await app.listen(env.PORT);
   Logger.log(`Hitaba API → http://localhost:${env.PORT}`, 'Bootstrap');
+}
+
+/**
+ * Geliştirme modunda uzak veritabanına bağlanmayı reddeder. <repo>/.env.local canlı Neon'u gösterebilir ve önce o
+ * okunur; yerelde `npm run dev` ile açılan API canlı veriye bağlanıp otomatik işleri (sohbet kapatma, hatırlatmalar)
+ * gerçek kullanıcılarda çalıştırabilirdi. Bilerek isteniyorsa ALLOW_REMOTE_DB=true verilir.
+ */
+function refuseRemoteDbInDev() {
+  if (env.NODE_ENV === 'production' || process.env.ALLOW_REMOTE_DB === 'true') return;
+  let host = '';
+  try {
+    host = new URL(env.DATABASE_URL).hostname;
+  } catch {
+    return;
+  }
+  if (['localhost', '127.0.0.1', '::1', '[::1]'].includes(host) || host.endsWith('.localhost')) return;
+  Logger.error(
+    `Development API refuses to connect to a remote database (${host}). Point DATABASE_URL at a local database, or set ALLOW_REMOTE_DB=true if you really mean it.`,
+    'Bootstrap',
+  );
+  process.exit(1);
 }
 
 /** Seed/demo hesapları (bilinen şifreli) üretim veritabanında varsa açılmayı reddeder. */

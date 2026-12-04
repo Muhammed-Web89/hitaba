@@ -13,6 +13,7 @@ import { Button, Card, IconButton, Modal, PageLoader, SectionTitle, Toggle } fro
 import { useRouter } from '@/i18n/navigation';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
+import { useRelativeTime } from '@/lib/format';
 
 export default function SettingsPage() {
   const t = useTranslations('settings');
@@ -155,6 +156,7 @@ export default function SettingsPage() {
 /** Engellediğim kişiler: yalnızca ad; engel buradan kaldırılır. */
 function BlockedList() {
   const t = useTranslations('settings');
+  const time = useRelativeTime();
   const { data, mutate } = useSWR<{ userId: string; displayName: string; createdAt: string }[]>('/blocks');
   if (!data) return null;
   return (
@@ -166,7 +168,7 @@ function BlockedList() {
           <div key={b.userId} className="flex items-center justify-between gap-3 p-4">
             <div className="min-w-0">
               <p className="truncate font-semibold">{b.displayName}</p>
-              <p className="text-xs text-ink-3">{t('blockedAt', { date: new Date(b.createdAt).toLocaleDateString() })}</p>
+              <p className="text-xs text-ink-3">{t('blockedAt', { date: time.day(b.createdAt) })}</p>
             </div>
             <Button
               size="sm"

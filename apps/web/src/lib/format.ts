@@ -30,8 +30,12 @@ const UZ_LANGUAGES: Record<string, string> = {
 const UZ_MONTHS = ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek'];
 const UZ_UNITS = { second: 'soniya', minute: 'daqiqa', hour: 'soat', day: 'kun' } as const;
 
-/** Tarayıcı bu dil için gerçekten veri taşıyor mu (yoksa başka dile düşüyor mu)? */
-const hasIntlData = (locale: string) => new Intl.DateTimeFormat(locale).resolvedOptions().locale.startsWith(locale);
+/**
+ * Tarayıcının bu dil için tarih verisine güvenilebilir mi? Özbekçede hayır: Android Chrome ve Telegram'ın Android
+ * WebView'ı 'uz' dilini destekliyormuş gibi bildiriyor (resolvedOptions().locale === 'uz') ama veri eksik, sonuç
+ * "M12 4" ve "-10 s" oluyor. Bu yüzden Özbekçede her cihazda kendi biçimimiz kullanılır ("4-dek", "10 soniya oldin").
+ */
+const hasIntlData = (locale: string) => locale !== 'uz';
 
 export function useDisplayNames() {
   const locale = useLocale();
@@ -73,7 +77,7 @@ export function useRelativeTime() {
     const df = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', ...(locale === 'uz' && { hourCycle: 'h23' as const }) });
     const short = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' });
     const rel = (n: number, unit: keyof typeof UZ_UNITS) => {
-      if (native || locale !== 'uz') return rtf.format(n, unit);
+      if (native) return rtf.format(n, unit);
       if (unit === 'day' && n === -1) return 'kecha';
       if (unit === 'day' && n === 1) return 'ertaga';
       if (n === 0) return 'hozir';
@@ -88,10 +92,13 @@ export function useRelativeTime() {
         if (abs < 86400) return rel(Math.round(s / 3600), 'hour');
         return rel(Math.round(s / 86400), 'day');
       },
-      time: (iso: string) => df.format(new Date(iso)),
+      time: (iso: string) => {
+        const d = new Date(iso);
+        return native ? df.format(d) : `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      },
       day: (iso: string) => {
         const d = new Date(iso);
-        return native || locale !== 'uz' ? short.format(d) : `${d.getDate()}-${UZ_MONTHS[d.getMonth()]}`;
+        return native ? short.format(d) : `${d.getDate()}-${UZ_MONTHS[d.getMonth()]}`;
       },
       hoursLeft: (iso: string) => Math.max(0, Math.ceil((new Date(iso).getTime() - Date.now()) / 3_600_000)),
     };
