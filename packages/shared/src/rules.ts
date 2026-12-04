@@ -83,7 +83,7 @@ export const TELEGRAM_CHANNEL = { username: 'hitaba_app', bonusConnects: 1 } as 
  */
 export const SOCIAL_LINKS = {
   telegram: `https://t.me/${TELEGRAM_CHANNEL.username}`,
-  instagram: null,
+  instagram: 'https://instagram.com/hitaba.nikah',
   youtube: null,
   tiktok: null,
 } as const satisfies Record<string, string | null>;

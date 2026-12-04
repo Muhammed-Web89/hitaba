@@ -248,7 +248,12 @@ export class TelegramWebhookController implements OnApplicationBootstrap {
       const lang = update.message.from?.language_code?.slice(0, 2) ?? 'en';
       const [text, label, menu] = START_TEXT[lang] ?? START_TEXT.en;
       const chatId = String(update.message.chat.id);
-      const channel = [[{ text: CHANNEL_LABEL[lang] ?? CHANNEL_LABEL.en, url: SOCIAL_LINKS.telegram }]];
+      const channel = [
+        [
+          { text: CHANNEL_LABEL[lang] ?? CHANNEL_LABEL.en, url: SOCIAL_LINKS.telegram },
+          ...(SOCIAL_LINKS.instagram ? [{ text: '📸 Instagram', url: SOCIAL_LINKS.instagram }] : []),
+        ],
+      ];
       await Promise.all([this.telegram.sendMessage(chatId, text, label, channel), this.telegram.setMenuButton(chatId, menu)]);
       // Kayıtlı kullanıcıysa sabitlenmiş durum satırı oluşturulur/güncellenir; değilse günlük davet için kaydedilir.
       const known = await this.connects.userIdByTelegram(chatId);
