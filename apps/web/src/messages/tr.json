@@ -651,7 +651,15 @@
     "free": "Ücretsiz",
     "claimFree": "Al",
     "claimed": "1 jeton hesabınıza eklendi.",
-    "launchNote": "Lansmana özel: 1 jetonluk paket sınırlı bir süre için %100 indirimli. Jetonunuz bittiğinde yeniden alabilirsiniz."
+    "launchNote": "Lansmana özel: 1 jetonluk paket sınırlı bir süre için %100 indirimli. Jetonunuz bittiğinde yeniden alabilirsiniz.",
+    "channelBonus": {
+      "title": "Kanalımıza abone olun — {n} jeton hediye",
+      "text": "1) Telegram kanalımıza abone olun. 2) Buraya dönüp «Kontrol et» düğmesine dokunun. Hediye bir kez verilir.",
+      "telegramOnly": "Bu hediye Telegram ile giriş yapan hesaplar içindir. Hitaba’yı @HitabaBot üzerinden açın.",
+      "open": "Kanala git",
+      "check": "Kontrol et",
+      "done": "Teşekkürler! Hesabınıza {n} jeton eklendi."
+    }
   },
   "notifications": {
     "title": "Bildirimler",
@@ -823,7 +831,11 @@
     "quota_not_reached": "Mesaj hakkınız henüz dolmadı.",
     "photo_not_available": "Henüz fotoğraf yüklemedi ya da fotoğrafı incelemede. Onaylanınca görebilirsiniz.",
     "gender_change_blocked": "Bu hesabın beğeni veya eşleşme geçmişi var; cinsiyet değiştirilemez.",
-    "reopen_blocked": "Bu hesabın eşleşmesi var; onay geri alınamaz. Dondurmayı kullanın."
+    "reopen_blocked": "Bu hesabın eşleşmesi var; onay geri alınamaz. Dondurmayı kullanın.",
+    "not_channel_member": "Abonelik bulunamadı. Önce kanala abone olun, sonra tekrar kontrol edin.",
+    "channel_bonus_claimed": "Bu hediyeyi zaten aldınız.",
+    "channel_bonus_telegram_required": "Bu hediye Telegram ile giriş yapan hesaplar içindir.",
+    "channel_check_unavailable": "Abonelik şu an kontrol edilemedi. Biraz sonra tekrar deneyin."
   },
   "admin": {
     "title": "Moderasyon",
@@ -1298,5 +1310,13 @@
     "profileHint": "Profil doldurma ve tanışma, resimli",
     "onboarding": "Nasıl doldurulur? Rehbere bakın",
     "all": "Rehber"
+  },
+  "social": {
+    "title": "Bizi takip edin",
+    "hint": "Haberler, faydalı öneriler ve nikâh üzerine videolar.",
+    "telegram": "Telegram kanalı",
+    "instagram": "Instagram",
+    "youtube": "YouTube",
+    "tiktok": "TikTok"
   }
 }

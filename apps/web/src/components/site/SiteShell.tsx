@@ -4,6 +4,7 @@ import { Icon } from '@/components/icons';
 import { LocaleMenu } from '@/components/LocaleMenu';
 import { Logo } from '@/components/Logo';
 import { ThemeToggleButton } from '@/components/ThemeToggle';
+import { SOCIAL_LINKS } from '@hitaba/shared/client';
 import { getSite, SUPPORT_EMAIL, TELEGRAM_BOT_URL } from '@/content/site';
 import { Link } from '@/i18n/navigation';
 
@@ -12,6 +13,8 @@ export async function SiteShell({ children }: { children: ReactNode }) {
   const locale = await getLocale();
   const s = getSite(locale);
   const tl = await getTranslations('legal');
+  const ts = await getTranslations('social');
+  const socials = (Object.entries(SOCIAL_LINKS) as [keyof typeof SOCIAL_LINKS, string | null][]).filter((e): e is [keyof typeof SOCIAL_LINKS, string] => Boolean(e[1]));
   const nav = [
     { href: '/#how', label: s.nav.how },
     { href: '/#pricing', label: s.nav.pricing },
@@ -127,9 +130,21 @@ export async function SiteShell({ children }: { children: ReactNode }) {
           </FooterCol>
         </div>
         <div className="border-t border-line">
-          <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-ink-3 sm:px-6">
-            © {new Date().getFullYear()} Hitaba · hitaba.me · {s.footer.rights}
-          </p>
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-5 text-xs text-ink-3 sm:px-6">
+            <p>
+              © {new Date().getFullYear()} Hitaba · hitaba.me · {s.footer.rights}
+            </p>
+            {socials.length > 0 && (
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span>{ts('title')}:</span>
+                {socials.map(([net, url]) => (
+                  <a key={net} href={url} target="_blank" rel="noopener" className="font-semibold text-ink-2 hover:text-ink">
+                    {ts(net)}
+                  </a>
+                ))}
+              </p>
+            )}
+          </div>
         </div>
       </footer>
     </div>

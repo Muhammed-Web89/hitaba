@@ -11,11 +11,11 @@ import {
   type OnApplicationBootstrap,
   Post,
 } from '@nestjs/common';
-import { SkipThrottle } from '@nestjs/throttler';
+import { SkipThrottle, Throttle } from '@nestjs/throttler';
 import type { User } from '@prisma/client';
 import { timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
-import { CONNECT_PACKAGES, type ConnectPackageId } from '@hitaba/shared';
+import { CONNECT_PACKAGES, SOCIAL_LINKS, type ConnectPackageId } from '@hitaba/shared';
 import { CurrentUser, Public } from '../auth/guards';
 import { ZodPipe } from '../common/zod.pipe';
 import { env } from '../config/env';
@@ -44,6 +44,12 @@ export class ConnectsController {
   @Post('claim-free')
   claimFree(@CurrentUser() user: User, @Body(new ZodPipe(packageSchema)) body: { packageId: ConnectPackageId }) {
     return this.connects.claimFree(user, body.packageId);
+  }
+
+  @Post('channel-bonus')
+  @Throttle({ default: { limit: 6, ttl: 60_000 } })
+  channelBonus(@CurrentUser() user: User) {
+    return this.connects.claimChannelBonus(user);
   }
 
   @Post('dev-credit')
@@ -80,7 +86,9 @@ Hitaba — nikoh niyatidagi musulmon erkak va ayollar uchun tanishuv.
 🔒 Ayollarning suratlari faqat ruxsat bilan ko‘rinadi
 ✅ Har bir anketa moderator tomonidan tekshiriladi
 
-Boshlash uchun pastdagi tugmani bosing 👇`,
+Boshlash uchun pastdagi tugmani bosing 👇
+
+📢 Yangiliklar, maslahatlar va nikoh haqida foydali videolar — kanalimizda.`,
     'Hitaba’ni ochish',
     'Ochish',
   ],
@@ -94,7 +102,9 @@ Hitaba — знакомства для мусульман и мусульман�
 🔒 Фото женщин видны только с их разрешения
 ✅ Каждую анкету проверяет модератор
 
-Чтобы начать, нажмите кнопку ниже 👇`,
+Чтобы начать, нажмите кнопку ниже 👇
+
+📢 Новости, советы и полезные видео о никахе — в нашем канале.`,
     'Открыть Hitaba',
     'Открыть',
   ],
@@ -108,7 +118,9 @@ Hitaba — nikâh niyetiyle tanışmak isteyen Müslüman kadın ve erkekler iç
 🔒 Kadınların fotoğrafı yalnızca izinleriyle görünür
 ✅ Her profil moderatör tarafından incelenir
 
-Başlamak için aşağıdaki düğmeye dokunun 👇`,
+Başlamak için aşağıdaki düğmeye dokunun 👇
+
+📢 Haberler, öneriler ve nikâh üzerine faydalı videolar kanalımızda.`,
     'Hitaba’yı aç',
     'Aç',
   ],
@@ -122,7 +134,9 @@ Hitaba is where Muslim men and women meet with the intention of nikah.
 🔒 Women's photos are shown only with their permission
 ✅ Every profile is reviewed by a moderator
 
-Tap the button below to begin 👇`,
+Tap the button below to begin 👇
+
+📢 News, tips and helpful videos about nikah — on our channel.`,
     'Open Hitaba',
     'Open',
   ],
@@ -136,10 +150,21 @@ Tap the button below to begin 👇`,
 🔒 صور النساء لا تظهر إلا بإذنهن
 ✅ كل ملف يراجعه مشرف
 
-اضغط الزر أدناه للبدء 👇`,
+اضغط الزر أدناه للبدء 👇
+
+📢 الأخبار والنصائح ومقاطع مفيدة عن الزواج — في قناتنا.`,
     'افتح هِتابة',
     'فتح',
   ],
+};
+
+/** /start mesajının altındaki kanal düğmesi. */
+const CHANNEL_LABEL: Record<string, string> = {
+  uz: '📢 Kanalimiz',
+  ru: '📢 Наш канал',
+  tr: '📢 Kanalımız',
+  en: '📢 Our channel',
+  ar: '📢 قناتنا',
 };
 
 /** Eski bot (@Hitaba_AP_bot) kapanmadı: ona yazan herkes yeni bota yönlendirilir. */
@@ -223,7 +248,8 @@ export class TelegramWebhookController implements OnApplicationBootstrap {
       const lang = update.message.from?.language_code?.slice(0, 2) ?? 'en';
       const [text, label, menu] = START_TEXT[lang] ?? START_TEXT.en;
       const chatId = String(update.message.chat.id);
-      await Promise.all([this.telegram.sendMessage(chatId, text, label), this.telegram.setMenuButton(chatId, menu)]);
+      const channel = [[{ text: CHANNEL_LABEL[lang] ?? CHANNEL_LABEL.en, url: SOCIAL_LINKS.telegram }]];
+      await Promise.all([this.telegram.sendMessage(chatId, text, label, channel), this.telegram.setMenuButton(chatId, menu)]);
       // Kayıtlı kullanıcıysa sabitlenmiş durum satırı oluşturulur/güncellenir; değilse günlük davet için kaydedilir.
       const known = await this.connects.userIdByTelegram(chatId);
       if (known) await this.notifications.refreshTelegramStatus(known);

@@ -651,7 +651,15 @@
     "free": "Free",
     "claimFree": "Get",
     "claimed": "1 connect added to your balance.",
-    "launchNote": "Launch offer: the 1-connect package is 100% off for a limited time. You can claim it again once your balance runs out."
+    "launchNote": "Launch offer: the 1-connect package is 100% off for a limited time. You can claim it again once your balance runs out.",
+    "channelBonus": {
+      "title": "Join our channel — get {n} connect free",
+      "text": "1) Join our Telegram channel. 2) Come back here and tap “Check”. The gift is given once.",
+      "telegramOnly": "This gift is for accounts signed in with Telegram. Open Hitaba via @HitabaBot.",
+      "open": "Go to channel",
+      "check": "Check",
+      "done": "Thank you! {n} connect has been added to your balance."
+    }
   },
   "notifications": {
     "title": "Notifications",
@@ -823,7 +831,11 @@
     "quota_not_reached": "You still have messages left.",
     "photo_not_available": "She hasn't uploaded a photo yet, or it is still under review. You can view it once approved.",
     "gender_change_blocked": "This account has likes or matches; the gender can't be changed.",
-    "reopen_blocked": "This account has matches; the approval can't be undone. Use freeze instead."
+    "reopen_blocked": "This account has matches; the approval can't be undone. Use freeze instead.",
+    "not_channel_member": "We couldn’t find your subscription. Join the channel first, then check again.",
+    "channel_bonus_claimed": "You have already received this gift.",
+    "channel_bonus_telegram_required": "This gift is for accounts signed in with Telegram.",
+    "channel_check_unavailable": "We couldn’t check your subscription right now. Please try again shortly."
   },
   "admin": {
     "title": "Moderation",
@@ -1298,5 +1310,13 @@
     "profileHint": "Filling in your profile and getting to know someone",
     "onboarding": "How do I fill this in? See the guide",
     "all": "Guide"
+  },
+  "social": {
+    "title": "Follow us",
+    "hint": "News, helpful tips and videos about nikah.",
+    "telegram": "Telegram channel",
+    "instagram": "Instagram",
+    "youtube": "YouTube",
+    "tiktok": "TikTok"
   }
 }

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import useSWR from 'swr';
 import type { ConnectPackageId, ConnectTxType } from '@hitaba/shared/client';
+import { ChannelBonusCard } from '@/components/ChannelBonusCard';
 import { GuideLink } from '@/components/guide/GuideLink';
 import { Icon } from '@/components/icons';
 import { Button, Card, cx, IconButton, Notice, PageLoader, SectionTitle } from '@/components/ui';
@@ -19,6 +20,8 @@ interface WalletData {
   /** stars: liste fiyatı, price: ödenecek fiyat; promo: indirimin kaynağı (lansman ya da tanışma). */
   packages: { id: ConnectPackageId; connects: number; stars: number; price: number; promo: 'launch' | 'intro' | null }[];
   telegramPayments: boolean;
+  /** Kanal bonusu (yalnızca erkekler); alınmışsa claimed. */
+  channelBonus: { claimed: boolean; amount: number; telegramLinked: boolean } | null;
   transactions: { id: string; amount: number; type: ConnectTxType; note: string | null; createdAt: string }[];
 }
 
@@ -122,6 +125,13 @@ export default function WalletPage() {
         <p className="mt-3 text-center text-xs text-ink-3">{t('launchNote')}</p>
       ) : (
         packages.some((p) => p.promo === 'intro') && <p className="mt-3 text-center text-xs text-ink-3">{t('introNote')}</p>
+      )}
+      {data.channelBonus && !data.channelBonus.claimed && (
+        <ChannelBonusCard
+          amount={data.channelBonus.amount}
+          telegramLinked={data.channelBonus.telegramLinked}
+          onClaimed={() => Promise.all([mutate(), refreshMe()])}
+        />
       )}
       {!android && (
         <div className="mt-4">

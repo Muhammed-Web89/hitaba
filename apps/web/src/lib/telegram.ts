@@ -19,6 +19,8 @@ export interface TelegramWebApp {
   setHeaderColor?(color: string): void;
   setBackgroundColor?(color: string): void;
   onEvent?(event: 'viewportChanged' | 'activated' | 'deactivated' | 'invoiceClosed' | 'fullscreenChanged' | 'fullscreenFailed', cb: () => void): void;
+  openTelegramLink?(url: string): void;
+  openLink?(url: string): void;
   openInvoice?(url: string, callback: (status: 'paid' | 'cancelled' | 'failed' | 'pending') => void): void;
 }
 

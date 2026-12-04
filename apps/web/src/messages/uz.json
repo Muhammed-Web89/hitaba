@@ -651,7 +651,15 @@
     "free": "Bepul",
     "claimFree": "Olish",
     "claimed": "Hisobingizga 1 tanga qo‘shildi.",
-    "launchNote": "Ishga tushirish munosabati bilan: 1 tangalik paket cheklangan muddatga 100% chegirmada. Tangangiz tugaganda yana olishingiz mumkin."
+    "launchNote": "Ishga tushirish munosabati bilan: 1 tangalik paket cheklangan muddatga 100% chegirmada. Tangangiz tugaganda yana olishingiz mumkin.",
+    "channelBonus": {
+      "title": "Kanalimizga obuna boʻling — {n} tanga sovgʻa",
+      "text": "1) Telegram kanalimizga obuna boʻling. 2) Shu yerga qaytib, «Tekshirish» tugmasini bosing. Sovgʻa bir marta beriladi.",
+      "telegramOnly": "Bu sovgʻa Telegram orqali kirgan hisoblar uchun. Hitabani @HitabaBot orqali oching.",
+      "open": "Kanalga oʻtish",
+      "check": "Tekshirish",
+      "done": "Rahmat! Hisobingizga {n} tanga qoʻshildi."
+    }
   },
   "notifications": {
     "title": "Bildirishnomalar",
@@ -823,7 +831,11 @@
     "quota_not_reached": "Xabarlar soni hali tugamagan.",
     "photo_not_available": "U hali surat yuklamagan yoki surati tekshiruvda. Surat tasdiqlangach koʻrishingiz mumkin.",
     "gender_change_blocked": "Bu hisobda qiziqish yoki juftlik tarixi bor; jinsni oʻzgartirib boʻlmaydi.",
-    "reopen_blocked": "Bu hisobda moslik bor; tasdiqni bekor qilib boʻlmaydi. Muzlatishdan foydalaning."
+    "reopen_blocked": "Bu hisobda moslik bor; tasdiqni bekor qilib boʻlmaydi. Muzlatishdan foydalaning.",
+    "not_channel_member": "Obuna topilmadi. Avval kanalga obuna boʻling, soʻng qayta tekshiring.",
+    "channel_bonus_claimed": "Bu sovgʻani allaqachon olgansiz.",
+    "channel_bonus_telegram_required": "Bu sovgʻa Telegram orqali kirgan hisoblar uchun.",
+    "channel_check_unavailable": "Hozir obunani tekshirib boʻlmadi. Birozdan keyin qayta urinib koʻring."
   },
   "admin": {
     "title": "Moderatsiya",
@@ -1298,5 +1310,13 @@
     "profileHint": "Profil toʻldirish va tanishuv, rasmlar bilan",
     "onboarding": "Qanday toʻldiriladi? Qoʻllanmani koʻring",
     "all": "Qoʻllanma"
+  },
+  "social": {
+    "title": "Bizni kuzatib boring",
+    "hint": "Yangiliklar, foydali maslahatlar va nikoh haqidagi videolar.",
+    "telegram": "Telegram kanal",
+    "instagram": "Instagram",
+    "youtube": "YouTube",
+    "tiktok": "TikTok"
   }
 }

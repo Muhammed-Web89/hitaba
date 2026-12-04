@@ -72,6 +72,23 @@ export const LAUNCH_OFFER = { active: true, packageId: 'c1' } as const satisfies
 export const INTRO_OFFER = { packageId: 'c1', stars: 20 } as const satisfies { packageId: ConnectPackageId; stars: number };
 
 /**
+ * Resmî Telegram kanalı. Kanala abone olan erkek kullanıcı bir kez `bonusConnects` jeton alır; abonelik bot
+ * tarafından (getChatMember) doğrulanır, bu yüzden bot kanalda yönetici olmalıdır.
+ */
+export const TELEGRAM_CHANNEL = { username: 'hitaba_app', bonusConnects: 1 } as const;
+
+/**
+ * Uygulamada ve sitede gösterilen sosyal medya hesapları. Boş bırakılan (null) hesap hiçbir yerde gösterilmez;
+ * yeni bir hesap açılınca adresi buraya yazmak yeter.
+ */
+export const SOCIAL_LINKS = {
+  telegram: `https://t.me/${TELEGRAM_CHANNEL.username}`,
+  instagram: null,
+  youtube: null,
+  tiktok: null,
+} as const satisfies Record<string, string | null>;
+
+/**
  * Gizlilik politikası / kullanım koşulları sürümü. Metin değiştiğinde artırılır;
  * kullanıcının hangi sürümü onayladığı Consent tablosunda tutulur.
  */

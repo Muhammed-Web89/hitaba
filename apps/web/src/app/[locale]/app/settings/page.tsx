@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import useSWR from 'swr';
 import type { OwnProfile } from '@hitaba/shared/client';
 import { LocaleMenu } from '@/components/LocaleMenu';
+import { SocialLinks } from '@/components/SocialLinks';
 import { TelegramDiagnostics } from '@/components/TelegramDiagnostics';
 import { ThemeSelector } from '@/components/ThemeToggle';
 import { GuideLink } from '@/components/guide/GuideLink';
@@ -51,6 +52,7 @@ export default function SettingsPage() {
       <div className="mt-4">
         <GuideLink href="/guide" emoji="📘" title={tgl('all')} hint={tgl('profileHint')} />
       </div>
+      <SocialLinks className="mt-3" />
 
       <SectionTitle>{t('privacy')}</SectionTitle>
       <Card className="space-y-4 p-4">

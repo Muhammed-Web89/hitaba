@@ -1,6 +1,6 @@
 import { BadRequestException, Injectable, Logger, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import type { Prisma, User } from '@prisma/client';
-import { CONNECT_PACKAGES, INTRO_OFFER, LAUNCH_OFFER, type ConnectPackageId } from '@hitaba/shared';
+import { CONNECT_PACKAGES, INTRO_OFFER, LAUNCH_OFFER, TELEGRAM_CHANNEL, type ConnectPackageId } from '@hitaba/shared';
 import { NotificationsService } from '../notifications/notifications.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { TelegramService } from '../telegram/telegram.service';
@@ -73,6 +73,34 @@ export class ConnectsService {
     return { ok: true, balance };
   }
 
+  /**
+   * Kanal bonusu: Telegram kanalına abone olan erkek kullanıcıya bir kez jeton. Abonelik bot üzerinden doğrulanır;
+   * koşullu güncelleme (channelBonusAt null) aynı anda gelen iki istekte de tek kez verilmesini sağlar.
+   * Telegram hesabı tekil olduğundan aynı abonelikle ikinci bir hesap bonus alamaz.
+   */
+  async claimChannelBonus(user: User) {
+    if (user.gender !== 'MALE') throw new BadRequestException({ error: 'offer_unavailable' });
+    if (user.channelBonusAt) throw new BadRequestException({ error: 'channel_bonus_claimed' });
+    if (!user.telegramId) throw new BadRequestException({ error: 'channel_bonus_telegram_required' });
+    const member = await this.telegram.channelMembership(`@${TELEGRAM_CHANNEL.username}`, user.telegramId);
+    if (member === 'unavailable') throw new ServiceUnavailableException({ error: 'channel_check_unavailable' });
+    if (member === 'no') throw new BadRequestException({ error: 'not_channel_member' });
+    const n = TELEGRAM_CHANNEL.bonusConnects;
+    const balance = await this.prisma.$transaction(async (tx) => {
+      const res = await tx.user.updateMany({
+        where: { id: user.id, channelBonusAt: null },
+        data: { channelBonusAt: new Date(), connectBalance: { increment: n } },
+      });
+      if (res.count === 0) throw new BadRequestException({ error: 'channel_bonus_claimed' });
+      await tx.connectTx.create({ data: { userId: user.id, amount: n, type: 'BONUS', note: 'channel_bonus' } });
+      const u = await tx.user.findUniqueOrThrow({ where: { id: user.id }, select: { connectBalance: true } });
+      return u.connectBalance;
+    });
+    this.log.log(`channel bonus → ${user.id}`);
+    void this.notifications.refreshTelegramStatus(user.id);
+    return { ok: true, balance, amount: n };
+  }
+
   async overview(user: User) {
     const [txs, introUsed] = await Promise.all([
       this.prisma.connectTx.findMany({ where: { userId: user.id }, orderBy: { createdAt: 'desc' }, take: 50 }),
@@ -84,6 +112,11 @@ export class ConnectsService {
       // promo: hangi kampanya (rozet ve açıklama metni için).
       packages: CONNECT_PACKAGES.map((p) => ({ ...p, ...this.offerFor(p, introUsed) })),
       telegramPayments: this.telegram.enabled,
+      // Kanal bonusu: yalnızca erkekler (jeton yalnızca onların işine yarar); alınmışsa kart gizlenir.
+      channelBonus:
+        user.gender === 'MALE'
+          ? { claimed: Boolean(user.channelBonusAt), amount: TELEGRAM_CHANNEL.bonusConnects, telegramLinked: Boolean(user.telegramId) }
+          : null,
       transactions: txs.map((t) => ({
         id: t.id,
         amount: t.amount,

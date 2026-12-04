@@ -166,6 +166,8 @@ model User {
   nudgeCount        Int        @default(0)
   botBlockedAt      DateTime?
   connectBalance    Int        @default(0)
+  /// Telegram kanalına abonelik bonusu verildiği an (bir kez verilir; null ise henüz almadı).
+  channelBonusAt    DateTime?
   /// Artırıldığında tüm refresh token'lar geçersiz olur ("tüm oturumları kapat").
   tokenVersion      Int        @default(0)
   /// Reddedilen profil için kullanıcıya gösterilen gerekçe (boşsa gizli).

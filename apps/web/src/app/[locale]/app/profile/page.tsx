@@ -6,6 +6,7 @@ import { PROFILE_STEP_ORDER, type OwnProfile } from '@hitaba/shared/client';
 import { GuideLink } from '@/components/guide/GuideLink';
 import { Icon, type IconName } from '@/components/icons';
 import { PhotoManager } from '@/components/PhotoManager';
+import { SocialLinks } from '@/components/SocialLinks';
 import { Card, Chip, Notice, PageLoader, SectionTitle } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
 import { useAuth } from '@/lib/auth';
@@ -98,6 +99,8 @@ export default function MyProfilePage() {
         ))}
       </Card>
       <p className="mt-2 text-xs text-ink-3">{t('editHint')}</p>
+
+      <SocialLinks className="mt-8" />
     </div>
   );
 }

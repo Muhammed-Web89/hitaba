@@ -110,18 +110,19 @@ export class TelegramService implements OnModuleInit {
     }
   }
 
-  openAppKeyboard(label: string) {
-    return { inline_keyboard: [[this.appButton(label)]] };
+  /** Uygulamayı açan düğme; `extra` verilirse altına ek satırlar (ör. kanal bağlantısı) eklenir. */
+  openAppKeyboard(label: string, extra: { text: string; url: string }[][] = []) {
+    return { inline_keyboard: [[this.appButton(label)], ...extra] };
   }
 
-  sendMessage(chatId: string, text: string, openAppLabel?: string) {
+  sendMessage(chatId: string, text: string, openAppLabel?: string, extra?: { text: string; url: string }[][]) {
     return this.call('sendMessage', {
       chat_id: chatId,
       text,
       // Bot mesajları iletilemez/kaydedilemez (Telegram yalnızca bot sohbetindeki mesajlar için destekler).
       protect_content: true,
       ...(openAppLabel && {
-        reply_markup: this.openAppKeyboard(openAppLabel),
+        reply_markup: this.openAppKeyboard(openAppLabel, extra),
       }),
     });
   }
@@ -134,6 +135,23 @@ export class TelegramService implements OnModuleInit {
       protect_content: true,
       ...(openAppLabel && { reply_markup: this.openAppKeyboard(openAppLabel) }),
     });
+  }
+
+  /**
+   * Kullanıcı kanala abone mi? Bot kanalda yönetici değilse Telegram üye listesini vermez: 'unavailable'.
+   * Kanala hiç girmemiş kullanıcı için Telegram "user not found" / "PARTICIPANT_ID_INVALID" döner: 'no'.
+   */
+  async channelMembership(channel: string, telegramId: string): Promise<'yes' | 'no' | 'unavailable'> {
+    const res = await this.callRaw<{ status: string; is_member?: boolean }>('getChatMember', { chat_id: channel, user_id: Number(telegramId) });
+    if (res.ok && res.result) {
+      const { status, is_member } = res.result;
+      if (status === 'creator' || status === 'administrator' || status === 'member') return 'yes';
+      if (status === 'restricted' && is_member) return 'yes';
+      return 'no';
+    }
+    if (/user not found|participant_id_invalid|user_not_participant/i.test(res.description ?? '')) return 'no';
+    this.log.warn(`getChatMember ${channel} failed: ${res.description}`);
+    return 'unavailable';
   }
 
   /** Telegram Stars (XTR) faturası; provider_token boş kalır. */
