@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connecting">Bağlanıyor…</string>
+    <string name="offline_title">Bağlantı yok</string>
+    <string name="offline_body">Hitaba sunucuya ulaşamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="retry">Tekrar dene</string>
+</resources>

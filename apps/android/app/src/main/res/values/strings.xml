@@ -2,4 +2,8 @@
 <resources>
     <string name="app_name">Hitaba</string>
     <string name="asset_statements">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://www.hitaba.me\"}}]</string>
+    <string name="connecting">Connecting…</string>
+    <string name="offline_title">No connection</string>
+    <string name="offline_body">Hitaba couldn’t reach the server. Check your internet connection and try again.</string>
+    <string name="retry">Try again</string>
 </resources>

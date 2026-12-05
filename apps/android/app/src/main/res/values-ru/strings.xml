@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connecting">Подключение…</string>
+    <string name="offline_title">Нет соединения</string>
+    <string name="offline_body">Hitaba не удалось связаться с сервером. Проверьте подключение к интернету и попробуйте снова.</string>
+    <string name="retry">Повторить</string>
+</resources>

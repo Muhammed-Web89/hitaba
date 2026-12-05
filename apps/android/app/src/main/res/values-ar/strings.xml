@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connecting">جارٍ الاتصال…</string>
+    <string name="offline_title">لا يوجد اتصال</string>
+    <string name="offline_body">تعذّر على هِتابة الوصول إلى الخادم. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.</string>
+    <string name="retry">إعادة المحاولة</string>
+</resources>

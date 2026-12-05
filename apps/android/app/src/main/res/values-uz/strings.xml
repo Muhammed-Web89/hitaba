@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connecting">Ulanmoqda…</string>
+    <string name="offline_title">Aloqa yoʻq</string>
+    <string name="offline_body">Hitaba serverga ulana olmadi. Internet aloqasini tekshirib, qayta urinib koʻring.</string>
+    <string name="retry">Qayta urinish</string>
+</resources>

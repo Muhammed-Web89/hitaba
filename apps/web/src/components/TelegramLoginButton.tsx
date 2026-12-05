@@ -6,6 +6,12 @@ import { useLocale } from 'next-intl';
 const BOT_USERNAME = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME ?? 'HitabaBot';
 
 /**
+ * Widget yalnızca BotFather'da /setdomain yapıldıktan sonra açılır (NEXT_PUBLIC_TELEGRAM_LOGIN=true). Alan adı
+ * ayarlı değilken Telegram düğme yerine "Bot domain invalid" yazıyor; Play incelemesi bunu bozuk öğe sayar.
+ */
+export const TELEGRAM_LOGIN_ENABLED = process.env.NEXT_PUBLIC_TELEGRAM_LOGIN === 'true';
+
+/**
  * Telegram Login Widget (yönlendirme modu). Onaydan sonra Telegram kullanıcıyı imzalı alanlarla /tg sayfasına
  * döndürür; orada sunucu doğrular. Botun alan adı BotFather'da (/setdomain) bu siteye ayarlı olmalı.
  */
