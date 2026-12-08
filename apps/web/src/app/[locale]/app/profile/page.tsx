@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import useSWR from 'swr';
 import { PROFILE_STEP_ORDER, type OwnProfile } from '@hitaba/shared/client';
+import { FeedbackRow } from '@/components/FeedbackDialog';
 import { GuideLink } from '@/components/guide/GuideLink';
 import { Icon, type IconName } from '@/components/icons';
 import { PhotoManager } from '@/components/PhotoManager';
@@ -84,6 +85,7 @@ export default function MyProfilePage() {
             <Icon name="forward" size={18} className="flip-rtl text-ink-3" />
           </Link>
         ))}
+        <FeedbackRow />
       </Card>
 
       <SectionTitle>{t('photos')}</SectionTitle>

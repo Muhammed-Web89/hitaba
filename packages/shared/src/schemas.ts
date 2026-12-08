@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { Gender, MaritalStatus, PolygamyAnswer, Relation, ReportCategory } from './enums';
+import { FeedbackKind, Gender, MaritalStatus, PolygamyAnswer, Relation, ReportCategory } from './enums';
 import { INTEREST_CODES } from './catalog';
-import { RULES } from './rules';
+import { FEEDBACK_LIMITS, RULES } from './rules';
 
 const enumOf = <T extends Record<string, string>>(o: T) =>
   z.enum(Object.values(o) as [T[keyof T], ...T[keyof T][]]);
@@ -201,6 +201,14 @@ export const reportSchema = z.object({
   details: z.string().trim().max(1000).optional(),
 });
 export type ReportInput = z.infer<typeof reportSchema>;
+
+// ── Geri bildirim (uygulamaya dair şikâyet / öneri / hata) ──────────────
+
+export const feedbackSchema = z.object({
+  kind: enumOf(FeedbackKind),
+  message: z.string().trim().min(FEEDBACK_LIMITS.minChars).max(FEEDBACK_LIMITS.maxChars),
+});
+export type FeedbackInput = z.infer<typeof feedbackSchema>;
 
 // ── Moderasyon kararı ───────────────────────────────────────────────────
 

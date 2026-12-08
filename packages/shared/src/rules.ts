@@ -95,3 +95,6 @@ export const SOCIAL_LINKS = {
 export const POLICY_VERSION = '2026-10-29';
 
 export const EMAIL_VERIFY_TTL_HOURS = 48;
+
+/** Geri bildirim formu: mesaj uzunluğu ve spam sınırı (kullanıcı başına 24 saatte). */
+export const FEEDBACK_LIMITS = { minChars: 10, maxChars: 2000, perDay: 5 } as const;

@@ -18,6 +18,8 @@ import { ChatModule } from '../chat/chat.module';
 import { ChatService } from '../chat/chat.service';
 import { decrypt } from '../common/crypto';
 import { ZodPipe } from '../common/zod.pipe';
+import { TelegramModule } from '../telegram/telegram.service';
+import { AdminFeedbackController, FeedbackController, FeedbackService } from './feedback';
 import { ConnectsService } from '../connects/connects.service';
 import { ModerationService } from '../moderation/moderation.service';
 import { NotificationsService } from '../notifications/notifications.service';
@@ -331,13 +333,14 @@ export class AdminService {
   }
 
   async stats() {
-    const [byStatus, pendingModeration, openReports, activeChats] = await Promise.all([
+    const [byStatus, pendingModeration, openReports, activeChats, openFeedback] = await Promise.all([
       this.prisma.user.groupBy({ by: ['status', 'gender'], where: { role: 'USER' }, _count: true }),
       this.prisma.moderationItem.count({ where: { status: 'PENDING' } }),
       this.prisma.report.count({ where: { status: 'OPEN' } }),
       this.prisma.chat.count({ where: { status: { in: ['ACTIVE', 'PAUSED'] } } }),
+      this.prisma.feedback.count({ where: { status: 'OPEN' } }),
     ]);
-    return { users: byStatus.map((r) => ({ status: r.status, gender: r.gender, count: r._count })), pendingModeration, openReports, activeChats };
+    return { users: byStatus.map((r) => ({ status: r.status, gender: r.gender, count: r._count })), pendingModeration, openReports, activeChats, openFeedback };
   }
 
   private async assertTargetable(mod: User, id: string) {
@@ -464,8 +467,8 @@ export class AdminController {
 }
 
 @Module({
-  imports: [ChatModule, PhotosModule],
-  controllers: [ReportsController, AdminController],
-  providers: [AdminService],
+  imports: [ChatModule, PhotosModule, TelegramModule],
+  controllers: [ReportsController, AdminController, FeedbackController, AdminFeedbackController],
+  providers: [AdminService, FeedbackService],
 })
 export class AdminModule {}

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import useSWR from 'swr';
 import type { OwnProfile } from '@hitaba/shared/client';
+import { FeedbackRow } from '@/components/FeedbackDialog';
 import { LocaleMenu } from '@/components/LocaleMenu';
 import { SocialLinks } from '@/components/SocialLinks';
 import { TelegramDiagnostics } from '@/components/TelegramDiagnostics';
@@ -54,6 +55,9 @@ export default function SettingsPage() {
         <GuideLink href="/guide" emoji="📘" title={tgl('all')} hint={tgl('profileHint')} />
       </div>
       <SocialLinks className="mt-3" />
+      <Card className="mt-3 overflow-hidden">
+        <FeedbackRow />
+      </Card>
 
       <SectionTitle>{t('privacy')}</SectionTitle>
       <Card className="space-y-4 p-4">

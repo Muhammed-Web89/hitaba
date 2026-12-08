@@ -98,6 +98,14 @@ export const ReportCategory = {
 } as const;
 export type ReportCategory = (typeof ReportCategory)[keyof typeof ReportCategory];
 
+export const FeedbackKind = {
+  COMPLAINT: 'COMPLAINT',
+  SUGGESTION: 'SUGGESTION',
+  BUG: 'BUG',
+  OTHER: 'OTHER',
+} as const;
+export type FeedbackKind = (typeof FeedbackKind)[keyof typeof FeedbackKind];
+
 export const ConnectTxType = {
   PURCHASE: 'PURCHASE',
   SPEND: 'SPEND',

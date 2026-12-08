@@ -12,6 +12,7 @@ import { useAuth } from '@/lib/auth';
 const TABS = [
   { href: '/admin', key: 'queue' },
   { href: '/admin/reports', key: 'reports' },
+  { href: '/admin/feedback', key: 'feedback' },
   { href: '/admin/chats', key: 'chats' },
   { href: '/admin/users', key: 'users' },
 ] as const;
@@ -21,7 +22,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   const { me, loading, signedIn, signOut } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
-  const { data: stats } = useSWR<{ pendingModeration: number; openReports: number; activeChats: number }>(me && me.role !== 'USER' ? '/admin/stats' : null, {
+  const { data: stats } = useSWR<{ pendingModeration: number; openReports: number; activeChats: number; openFeedback: number }>(me && me.role !== 'USER' ? '/admin/stats' : null, {
     refreshInterval: 30_000,
   });
 
@@ -32,7 +33,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
 
   if (!me || me.role === 'USER') return <PageLoader />;
 
-  const badge: Record<string, number | undefined> = { queue: stats?.pendingModeration, reports: stats?.openReports, chats: stats?.activeChats };
+  const badge: Record<string, number | undefined> = { queue: stats?.pendingModeration, reports: stats?.openReports, feedback: stats?.openFeedback, chats: stats?.activeChats };
 
   return (
     <div className="mx-auto max-w-6xl px-4">

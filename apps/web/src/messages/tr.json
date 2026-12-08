@@ -568,6 +568,29 @@
     "thanksBlocked": "Teşekkürler. Şikâyet incelenecek, bu kişi engellendi.",
     "blockedOnly": "Bu kişi engellendi. Engeli ayarlardan kaldırabilirsiniz."
   },
+  "feedback": {
+    "button": "Geri bildirim / Şikâyet",
+    "buttonHint": "Öneri, hata veya şikâyetinizi bize yazın",
+    "title": "Geri bildirim / Şikâyet",
+    "intro": "Mesajınız doğrudan Hitaba ekibine gider. Belirli bir kişiyi şikâyet etmek için profilindeki «Şikâyet» düğmesini kullanın.",
+    "kind": "Tür",
+    "kinds": {
+      "COMPLAINT": "Şikâyet",
+      "SUGGESTION": "Öneri",
+      "BUG": "Hata",
+      "OTHER": "Diğer"
+    },
+    "message": "Mesaj",
+    "minHint": "En az {n} karakter yazın.",
+    "placeholder": {
+      "COMPLAINT": "Sizi ne rahatsız etti? Ayrıntılı yazın.",
+      "SUGGESTION": "Uygulamada neyi iyileştirmeliyiz?",
+      "BUG": "Ne yaptınız, ne bekliyordunuz, ne oldu?",
+      "OTHER": "Mesajınızı yazın."
+    },
+    "submit": "Gönder",
+    "thanks": "Teşekkürler! Mesajınız Hitaba ekibine iletildi. Yanıt olursa bildirimle haber vereceğiz."
+  },
   "myProfile": {
     "quick": "Hızlı erişim",
     "wali": "Veli ve şahitler",
@@ -687,7 +710,8 @@
       "chat_extension_denied": "Sohbeti devam ettirme isteği reddedildi.",
       "report_reply": "Şikâyetinize moderatör yanıt verdi:",
       "chat_warning": "Moderatör uyarısı: Sohbette telefon, Telegram veya başka iletişim bilgisi istemek ve paylaşmak yasaktır — mesajınız iletilmedi. İletişim yalnızca «Mahrem yakın bilgisi» ile, aile aracılığıyla olur. Tekrarlanırsa hesabınız engellenir.",
-      "moderator_note": "Moderatörden mesaj:"
+      "moderator_note": "Moderatörden mesaj:",
+      "feedback_reply": "Hitaba ekibi geri bildiriminize yanıt verdi:"
     }
   },
   "portal": {
@@ -835,7 +859,9 @@
     "not_channel_member": "Abonelik bulunamadı. Önce kanala abone olun, sonra tekrar kontrol edin.",
     "channel_bonus_claimed": "Bu hediyeyi zaten aldınız.",
     "channel_bonus_telegram_required": "Bu hediye Telegram ile giriş yapan hesaplar içindir.",
-    "channel_check_unavailable": "Abonelik şu an kontrol edilemedi. Biraz sonra tekrar deneyin."
+    "channel_check_unavailable": "Abonelik şu an kontrol edilemedi. Biraz sonra tekrar deneyin.",
+    "feedback_limit": "Bugün çok fazla mesaj gönderdiniz. Yarın tekrar deneyin.",
+    "feedback_duplicate": "Bu mesajı zaten gönderdiniz."
   },
   "admin": {
     "title": "Moderasyon",
@@ -853,7 +879,8 @@
       "queue": "İnceleme sırası",
       "reports": "Şikâyetler",
       "chats": "Sohbetler",
-      "users": "Kullanıcılar"
+      "users": "Kullanıcılar",
+      "feedback": "Geri bildirimler"
     },
     "target": {
       "ALL": "Tümü",
@@ -888,6 +915,7 @@
       "DISMISSED": "Reddedildi"
     },
     "reportsEmpty": "Şikâyet yok",
+    "feedbackEmpty": "Geri bildirim yok",
     "openChat": "Sohbeti aç",
     "resolve": "Çöz",
     "dismiss": "Reddet",

@@ -32,6 +32,7 @@ const ICONS: Record<string, IconName> = {
   photo_rejected: 'camera',
   connects_credited: 'wallet',
   report_reply: 'shield',
+  feedback_reply: 'chat',
   chat_warning: 'shield',
   moderator_note: 'shield',
 };

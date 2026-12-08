@@ -568,6 +568,29 @@
     "thanksBlocked": "Thank you. The report will be reviewed and this person is blocked.",
     "blockedOnly": "This person is blocked. You can unblock them in settings."
   },
+  "feedback": {
+    "button": "Feedback / Complaint",
+    "buttonHint": "Send us a suggestion, bug or complaint",
+    "title": "Feedback / Complaint",
+    "intro": "Your message goes straight to the Hitaba team. To report a specific person, use the «Report» button on their profile.",
+    "kind": "Type",
+    "kinds": {
+      "COMPLAINT": "Complaint",
+      "SUGGESTION": "Suggestion",
+      "BUG": "Bug",
+      "OTHER": "Other"
+    },
+    "message": "Message",
+    "minHint": "At least {n} characters.",
+    "placeholder": {
+      "COMPLAINT": "What bothered you? Please describe it in detail.",
+      "SUGGESTION": "What should we improve in the app?",
+      "BUG": "What did you do, what did you expect and what happened?",
+      "OTHER": "Write your message."
+    },
+    "submit": "Send",
+    "thanks": "Thank you! Your message has reached the Hitaba team. If we reply, you will get a notification."
+  },
   "myProfile": {
     "quick": "Quick access",
     "wali": "Wali and witnesses",
@@ -687,7 +710,8 @@
       "chat_extension_denied": "The request to continue the chat was declined.",
       "report_reply": "A moderator replied to your report:",
       "chat_warning": "Moderator warning: asking for or sharing a phone number, Telegram or other contacts in chat is not allowed — your message was not delivered. Contact happens only through “Mahram contact”, with the family involved. If it happens again, your account will be blocked.",
-      "moderator_note": "Message from the moderator:"
+      "moderator_note": "Message from the moderator:",
+      "feedback_reply": "The Hitaba team replied to your feedback:"
     }
   },
   "portal": {
@@ -835,7 +859,9 @@
     "not_channel_member": "We couldn’t find your subscription. Join the channel first, then check again.",
     "channel_bonus_claimed": "You have already received this gift.",
     "channel_bonus_telegram_required": "This gift is for accounts signed in with Telegram.",
-    "channel_check_unavailable": "We couldn’t check your subscription right now. Please try again shortly."
+    "channel_check_unavailable": "We couldn’t check your subscription right now. Please try again shortly.",
+    "feedback_limit": "You have sent too many messages today. Please try again tomorrow.",
+    "feedback_duplicate": "You have already sent this message."
   },
   "admin": {
     "title": "Moderation",
@@ -853,7 +879,8 @@
       "queue": "Queue",
       "reports": "Reports",
       "chats": "Chats",
-      "users": "Users"
+      "users": "Users",
+      "feedback": "Feedback"
     },
     "target": {
       "ALL": "All",
@@ -888,6 +915,7 @@
       "DISMISSED": "Dismissed"
     },
     "reportsEmpty": "No reports",
+    "feedbackEmpty": "No feedback",
     "openChat": "Open chat",
     "resolve": "Resolve",
     "dismiss": "Dismiss",

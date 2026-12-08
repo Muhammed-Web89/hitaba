@@ -568,6 +568,29 @@
     "thanksBlocked": "Rahmat. Shikoyat koʻrib chiqiladi, bu kishi bloklandi.",
     "blockedOnly": "Bu kishi bloklandi. Sozlamalardan blokni olib tashlashingiz mumkin."
   },
+  "feedback": {
+    "button": "Fikr-mulohaza / Shikoyat",
+    "buttonHint": "Taklif, xatolik yoki shikoyatingizni bizga yozing",
+    "title": "Fikr-mulohaza / Shikoyat",
+    "intro": "Xabaringiz toʻgʻridan-toʻgʻri Hitaba jamoasiga boradi. Muayyan odam ustidan shikoyat qilish uchun uning anketasidagi «Shikoyat» tugmasidan foydalaning.",
+    "kind": "Turi",
+    "kinds": {
+      "COMPLAINT": "Shikoyat",
+      "SUGGESTION": "Taklif",
+      "BUG": "Xatolik",
+      "OTHER": "Boshqa"
+    },
+    "message": "Xabar",
+    "minHint": "Kamida {n} ta belgi yozing.",
+    "placeholder": {
+      "COMPLAINT": "Nima sizni bezovta qildi? Batafsil yozing.",
+      "SUGGESTION": "Ilovada nimani yaxshilash kerak?",
+      "BUG": "Nima qildingiz, nima kutdingiz va nima boʻldi?",
+      "OTHER": "Xabaringizni yozing."
+    },
+    "submit": "Yuborish",
+    "thanks": "Rahmat! Xabaringiz Hitaba jamoasiga yetkazildi. Javob boʻlsa, bildirishnoma orqali xabar beramiz."
+  },
   "myProfile": {
     "quick": "Tezkor havolalar",
     "wali": "Valiy va guvohlar",
@@ -687,7 +710,8 @@
       "chat_extension_denied": "Suhbatni davom ettirish soʻrovi rad etildi.",
       "report_reply": "Shikoyatingizga moderator javob berdi:",
       "chat_warning": "Moderator ogohlantirishi: suhbatda telefon raqami, Telegram yoki boshqa aloqa maʼlumotini soʻrash va ulashish mumkin emas — xabaringiz yetkazilmadi. Aloqa faqat «Mahram maʼlumotlari» orqali, oila ishtirokida boʻladi. Takrorlansa, hisobingiz bloklanadi.",
-      "moderator_note": "Moderatordan xabar:"
+      "moderator_note": "Moderatordan xabar:",
+      "feedback_reply": "Fikr-mulohazangizga Hitaba jamoasi javob berdi:"
     }
   },
   "portal": {
@@ -835,7 +859,9 @@
     "not_channel_member": "Obuna topilmadi. Avval kanalga obuna boʻling, soʻng qayta tekshiring.",
     "channel_bonus_claimed": "Bu sovgʻani allaqachon olgansiz.",
     "channel_bonus_telegram_required": "Bu sovgʻa Telegram orqali kirgan hisoblar uchun.",
-    "channel_check_unavailable": "Hozir obunani tekshirib boʻlmadi. Birozdan keyin qayta urinib koʻring."
+    "channel_check_unavailable": "Hozir obunani tekshirib boʻlmadi. Birozdan keyin qayta urinib koʻring.",
+    "feedback_limit": "Bugun juda koʻp xabar yubordingiz. Ertaga qayta urinib koʻring.",
+    "feedback_duplicate": "Bu xabarni allaqachon yuborgansiz."
   },
   "admin": {
     "title": "Moderatsiya",
@@ -853,7 +879,8 @@
       "queue": "Navbat",
       "reports": "Shikoyatlar",
       "chats": "Suhbatlar",
-      "users": "Foydalanuvchilar"
+      "users": "Foydalanuvchilar",
+      "feedback": "Fikrlar"
     },
     "target": {
       "ALL": "Barchasi",
@@ -888,6 +915,7 @@
       "DISMISSED": "Rad etilgan"
     },
     "reportsEmpty": "Shikoyat yoʻq",
+    "feedbackEmpty": "Fikr-mulohaza yoʻq",
     "openChat": "Suhbatni ochish",
     "resolve": "Hal qilish",
     "dismiss": "Rad etish",

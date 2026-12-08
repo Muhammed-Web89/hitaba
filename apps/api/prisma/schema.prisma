@@ -108,6 +108,13 @@ enum ReportStatus {
   DISMISSED
 }
 
+enum FeedbackKind {
+  COMPLAINT
+  SUGGESTION
+  BUG
+  OTHER
+}
+
 enum ConnectTxType {
   PURCHASE
   SPEND
@@ -204,6 +211,7 @@ model User {
   notifications   Notification[]
   reportsFiled    Report[]          @relation("reporter")
   reportsAgainst  Report[]          @relation("reported")
+  feedbacks       Feedback[]
   photoViews      PhotoView[]
   consents        Consent[]
   emailTokens     EmailToken[]
@@ -593,6 +601,26 @@ model Report {
   resolvedAt   DateTime?
 
   @@index([status, createdAt])
+}
+
+/// Kullanıcıdan uygulamaya dair geri bildirim (şikâyet, öneri, hata). Report'tan farkı: hedef kişi yok.
+model Feedback {
+  id           String       @id @default(cuid())
+  userId       String
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind         FeedbackKind
+  message      String
+  /// Hata ayıklamak için: gönderildiği dil, istemci ve tarayıcı bilgisi.
+  locale       String?
+  userAgent    String?
+  status       ReportStatus @default(OPEN)
+  resolvedById String?
+  resolution   String?
+  createdAt    DateTime     @default(now())
+  resolvedAt   DateTime?
+
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
 }
 
 model Notification {
