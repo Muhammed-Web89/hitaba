@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { ChatMessage, Relation } from '@hitaba/shared/client';
 import { useRelativeTime } from '@/lib/format';
@@ -106,7 +107,9 @@ export function MessageList({
                 <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent">
                   <Icon name="shield" size={14} /> {t('mahramCard')}
                 </p>
-                {c && (
+                {m.deleted ? (
+                  <p className="mt-2 text-sm italic text-ink-3">{t('mahramWithdrawn')}</p>
+                ) : c && (
                   <>
                     <p className="mt-2 font-semibold">
                       {c.name} · {te(c.relation)}
@@ -116,6 +119,9 @@ export function MessageList({
                     </p>
                     {c.note && <p className="mt-1 text-sm text-ink-2">{c.note}</p>}
                   </>
+                )}
+                {!m.deleted && m.senderId === mineId && actions?.onDelete && (
+                  <MahramWithdraw onConfirm={() => actions.onDelete?.(m)} />
                 )}
               </div>
             </li>,
@@ -214,3 +220,30 @@ export function MessageList({
   );
 }
 
+
+/** Paylaşan kişi kendi mahrem numarasını geri çeker — iki adımlı onay. */
+function MahramWithdraw({ onConfirm }: { onConfirm: () => void }) {
+  const t = useTranslations('chat');
+  const [armed, setArmed] = useState(false);
+  const btn = 'inline-flex h-7 items-center gap-1 rounded-full px-2 text-xs font-semibold hover:bg-surface-alt';
+  if (!armed) {
+    return (
+      <button type="button" onClick={() => setArmed(true)} className={cx(btn, 'mt-3 text-danger')}>
+        <Icon name="trash" size={14} /> {t('mahramWithdraw')}
+      </button>
+    );
+  }
+  return (
+    <div className="mt-3 space-y-2">
+      <p className="text-xs text-ink-2">{t('mahramWithdrawConfirm')}</p>
+      <div className="flex gap-2">
+        <button type="button" onClick={() => setArmed(false)} className={cx(btn, 'text-ink-3')}>
+          {t('mahramWithdrawCancel')}
+        </button>
+        <button type="button" onClick={() => (setArmed(false), onConfirm())} className={cx(btn, 'text-danger')}>
+          <Icon name="trash" size={14} /> {t('mahramWithdrawYes')}
+        </button>
+      </div>
+    </div>
+  );
+}

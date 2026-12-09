@@ -315,6 +315,14 @@ export class AdminService {
     return { ok: true };
   }
 
+  /** Moderatör, paylaşılmış mahrem numarasını sohbetten kaldırır (ör. paylaşan kişinin isteğiyle). */
+  async withdrawMahram(mod: User, chatId: string, messageId: string) {
+    const msg = await this.prisma.message.findUnique({ where: { id: messageId } });
+    if (!msg || msg.chatId !== chatId || msg.kind !== 'MAHRAM_CONTACT') throw new NotFoundException();
+    await this.chats.withdrawMahram(msg.id, mod.id, 'moderator');
+    return { ok: true };
+  }
+
   async chatNote(mod: User, id: string, body: z.infer<typeof noteSchema>) {
     const chat = await this.chats.moderatorNote(id, body.text);
     const to = [
@@ -458,6 +466,11 @@ export class AdminController {
   @Post('chats/:id/note')
   chatNote(@CurrentUser() mod: User, @Param('id') id: string, @Body(new ZodPipe(noteSchema)) body: z.infer<typeof noteSchema>) {
     return this.admin.chatNote(mod, id, body);
+  }
+
+  @Post('chats/:id/mahram/:messageId/withdraw')
+  withdrawMahram(@CurrentUser() mod: User, @Param('id') id: string, @Param('messageId') messageId: string) {
+    return this.admin.withdrawMahram(mod, id, messageId);
   }
 
   @Post('chats/:id/close')

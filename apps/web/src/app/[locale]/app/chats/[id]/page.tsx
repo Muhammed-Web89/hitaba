@@ -394,7 +394,7 @@ export default function ChatPage({ params }: { params: Promise<{ id: string }> }
             </button>
           </div>
         )}
-        {active && !warn && !messages?.some((m) => m.kind === 'MAHRAM_CONTACT' && m.senderId === me?.id) && (
+        {active && !warn && !messages?.some((m) => m.kind === 'MAHRAM_CONTACT' && m.senderId === me?.id && !m.deleted) && (
           <button
             type="button"
             onClick={() => setDialog('mahram')}

@@ -553,7 +553,12 @@
     "continuePending": "Запрос у модератора. После разрешения чат продолжится.",
     "mahramHint": "Не пишите номер отца или брата в чат — отправьте его здесь.",
     "mahramHintAction": "Номер махрама",
-    "closeShort": "Завершить"
+    "closeShort": "Завершить",
+    "mahramWithdraw": "Удалить номер",
+    "mahramWithdrawConfirm": "Номер будет убран из чата — собеседник больше его не увидит. Продолжить?",
+    "mahramWithdrawYes": "Да, удалить",
+    "mahramWithdrawCancel": "Отмена",
+    "mahramWithdrawn": "Номер махрама удалён"
   },
   "report": {
     "title": "Жалоба или блокировка",
@@ -1100,7 +1105,11 @@
     "openUserFull": "Профиль и чаты",
     "reportBlocked": "Заблокировал(а)",
     "reportNotBlocked": "Не заблокировал(а)",
-    "reportNoDetails": "Без описания — посмотрите переписку."
+    "reportNoDetails": "Без описания — посмотрите переписку.",
+    "mahramShared": "Номера махрамов",
+    "mahramWithdrawNote": "После удаления номер скрывается у обеих сторон и у вали; действие записывается в журнал аудита.",
+    "mahramWithdraw": "Удалить номер",
+    "mahramWithdrawn": "Удалён"
   },
   "consent": {
     "title": "Согласия (обязательно)",

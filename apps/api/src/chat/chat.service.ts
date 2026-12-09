@@ -136,6 +136,14 @@ export class ChatService implements OnModuleInit {
           await this.notifications.notify(mc.submittedById, 'mahram_rejected', { chatId: mc.chatId });
           return;
         }
+        const pair = await this.prisma.chat.findUnique({ where: { id: mc.chatId }, include: { match: true } });
+        const blocked = pair
+          ? await this.prisma.block.count({
+              where: { OR: [{ fromId: pair.match.maleId, toId: pair.match.femaleId }, { fromId: pair.match.femaleId, toId: pair.match.maleId }] },
+            })
+          : 1;
+        // Bu arada engelleme olduysa numara sohbete yazılmaz.
+        if (blocked) return;
         const payload = { name: mc.name, relation: mc.relation, contact: decrypt(mc.contactEnc), note: mc.note };
         const msg = await this.prisma.message.create({
           data: { chatId: mc.chatId, senderId: mc.submittedById, kind: 'MAHRAM_CONTACT', text: JSON.stringify(payload) },
@@ -482,6 +490,7 @@ export class ChatService implements OnModuleInit {
 
   async remove(viewer: User, messageId: string): Promise<ChatMessage> {
     const msg = await this.ownMessage(viewer, messageId);
+    if (msg.kind === 'MAHRAM_CONTACT') return this.withdrawMahram(msg.id, viewer.id, 'user');
     if (msg.kind !== 'TEXT') throw new BadRequestException({ error: 'not_deletable' });
     const updated = await this.prisma.message.update({
       where: { id: msg.id },
@@ -490,6 +499,36 @@ export class ChatService implements OnModuleInit {
     });
     this.realtime.toChat(msg.chatId, 'message:updated', toChatMessage(updated));
     return toChatMessage(updated);
+  }
+
+  /**
+   * Mahrem iletişim kartını geri çeker: karşı taraf, veli ve sohbet geçmişi numarayı artık görmez.
+   * Mesaj metnindeki açık numara silinir (yalnızca ad/yakınlık kalır); şifreli kayıt moderasyon için MahramContact'ta durur.
+   */
+  async withdrawMahram(messageId: string, actorId: string | null, by: 'user' | 'moderator' | 'block'): Promise<ChatMessage> {
+    const msg = await this.prisma.message.findUnique({ where: { id: messageId } });
+    if (!msg || msg.kind !== 'MAHRAM_CONTACT') throw new NotFoundException();
+    let kept: Record<string, unknown> = {};
+    try {
+      const { name, relation } = JSON.parse(msg.text) as { name?: string; relation?: string };
+      kept = { name, relation };
+    } catch {
+      /* yoksay */
+    }
+    const updated = await this.prisma.message.update({
+      where: { id: msg.id },
+      data: { deletedAt: msg.deletedAt ?? new Date(), text: JSON.stringify({ ...kept, withdrawn: by }) },
+      include: { reactions: true },
+    });
+    await this.moderation.audit(actorId, 'mahram.withdraw', { targetType: 'MESSAGE', targetId: msg.id }, { by, chatId: msg.chatId });
+    this.realtime.toChat(msg.chatId, 'message:updated', toChatMessage(updated));
+    return toChatMessage(updated);
+  }
+
+  /** Engellemede sohbetteki tüm mahrem kartları (iki tarafın) gizlenir. */
+  async withdrawAllMahram(chatId: string, actorId: string) {
+    const rows = await this.prisma.message.findMany({ where: { chatId, kind: 'MAHRAM_CONTACT', deletedAt: null }, select: { id: true } });
+    for (const r of rows) await this.withdrawMahram(r.id, actorId, 'block');
   }
 
   async react(viewer: User, messageId: string, reaction: Reaction | null): Promise<ChatMessage> {

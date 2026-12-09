@@ -553,7 +553,12 @@
     "continuePending": "طلبك لدى المشرف. تستمر المحادثة بعد الموافقة.",
     "mahramHint": "لا تكتب رقم والدك أو أخيك في المحادثة — أرسله من هنا.",
     "mahramHintAction": "رقم المحرم",
-    "closeShort": "إنهاء"
+    "closeShort": "إنهاء",
+    "mahramWithdraw": "حذف الرقم",
+    "mahramWithdrawConfirm": "سيُزال الرقم من المحادثة ولن يراه الطرف الآخر بعد الآن. هل تريد المتابعة؟",
+    "mahramWithdrawYes": "نعم، احذف",
+    "mahramWithdrawCancel": "إلغاء",
+    "mahramWithdrawn": "تم حذف رقم المحرم"
   },
   "report": {
     "title": "إبلاغ أو حظر",
@@ -1100,7 +1105,11 @@
     "openUserFull": "الملف والمحادثات",
     "reportBlocked": "حظره",
     "reportNotBlocked": "لم يحظره",
-    "reportNoDetails": "لا توجد تفاصيل — اقرأ المحادثة."
+    "reportNoDetails": "لا توجد تفاصيل — اقرأ المحادثة.",
+    "mahramShared": "أرقام المحارم",
+    "mahramWithdrawNote": "بعد الحذف يُخفى الرقم عن الطرفين وعن الولي، ويُسجَّل الإجراء في سجل التدقيق.",
+    "mahramWithdraw": "حذف الرقم",
+    "mahramWithdrawn": "محذوف"
   },
   "consent": {
     "title": "الموافقات (إلزامية)",

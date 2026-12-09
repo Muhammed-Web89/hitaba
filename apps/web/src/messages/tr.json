@@ -553,7 +553,12 @@
     "continuePending": "İstek moderatörde. Onaylanınca sohbet devam eder.",
     "mahramHint": "Babanızın ya da ağabeyinizin numarasını sohbete yazmayın — buradan gönderin.",
     "mahramHintAction": "Mahrem numarası",
-    "closeShort": "Bitir"
+    "closeShort": "Bitir",
+    "mahramWithdraw": "Numarayı sil",
+    "mahramWithdrawConfirm": "Numara sohbetten kaldırılacak — karşı taraf artık göremeyecek. Devam edilsin mi?",
+    "mahramWithdrawYes": "Evet, sil",
+    "mahramWithdrawCancel": "Vazgeç",
+    "mahramWithdrawn": "Mahrem numarası kaldırıldı"
   },
   "report": {
     "title": "Şikâyet veya engelle",
@@ -1100,7 +1105,11 @@
     "openUserFull": "Profil ve sohbetler",
     "reportBlocked": "Engelledi",
     "reportNotBlocked": "Engellemedi",
-    "reportNoDetails": "Açıklama yazılmamış — sohbeti okuyun."
+    "reportNoDetails": "Açıklama yazılmamış — sohbeti okuyun.",
+    "mahramShared": "Mahrem numaraları",
+    "mahramWithdrawNote": "Silinince numara iki taraftan ve veliden gizlenir; işlem denetim kaydına yazılır.",
+    "mahramWithdraw": "Numarayı sil",
+    "mahramWithdrawn": "Silindi"
   },
   "consent": {
     "title": "Onaylar (zorunlu)",

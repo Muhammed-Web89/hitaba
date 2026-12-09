@@ -553,7 +553,12 @@
     "continuePending": "Your request is with the moderators. The chat continues once approved.",
     "mahramHint": "Don't type your father's or brother's number in the chat — send it here.",
     "mahramHintAction": "Mahram number",
-    "closeShort": "End"
+    "closeShort": "End",
+    "mahramWithdraw": "Remove number",
+    "mahramWithdrawConfirm": "The number will be removed from the chat — the other side won't see it anymore. Continue?",
+    "mahramWithdrawYes": "Yes, remove",
+    "mahramWithdrawCancel": "Cancel",
+    "mahramWithdrawn": "Mahram number removed"
   },
   "report": {
     "title": "Report or block",
@@ -1100,7 +1105,11 @@
     "openUserFull": "Profile and chats",
     "reportBlocked": "Blocked them",
     "reportNotBlocked": "Did not block",
-    "reportNoDetails": "No details given — read the chat."
+    "reportNoDetails": "No details given — read the chat.",
+    "mahramShared": "Mahram numbers",
+    "mahramWithdrawNote": "Once removed, the number is hidden from both sides and the wali; the action is written to the audit log.",
+    "mahramWithdraw": "Remove number",
+    "mahramWithdrawn": "Removed"
   },
   "consent": {
     "title": "Consents (required)",

@@ -553,7 +553,12 @@
     "continuePending": "Soʻrov moderatorda. Ruxsat berilgach, suhbat davom etadi.",
     "mahramHint": "Ota yoki akangizning raqamini suhbatga yozmang — shu yerdan yuboring.",
     "mahramHintAction": "Mahram raqami",
-    "closeShort": "Yakunlash"
+    "closeShort": "Yakunlash",
+    "mahramWithdraw": "Raqamni oʻchirish",
+    "mahramWithdrawConfirm": "Raqam suhbatdan olib tashlanadi — qarshi tomon uni endi koʻrmaydi. Davom etasizmi?",
+    "mahramWithdrawYes": "Ha, oʻchirish",
+    "mahramWithdrawCancel": "Bekor qilish",
+    "mahramWithdrawn": "Mahram raqami olib tashlandi"
   },
   "report": {
     "title": "Shikoyat yoki bloklash",
@@ -1100,7 +1105,11 @@
     "openUserFull": "Profil va suhbatlar",
     "reportBlocked": "Bloklagan",
     "reportNotBlocked": "Bloklamagan",
-    "reportNoDetails": "Izoh yozilmagan — suhbatni oʻqib koʻring."
+    "reportNoDetails": "Izoh yozilmagan — suhbatni oʻqib koʻring.",
+    "mahramShared": "Mahram raqamlari",
+    "mahramWithdrawNote": "Oʻchirilsa, raqam ikki tomon va veli koʻrinishidan olib tashlanadi; harakat audit logga yoziladi.",
+    "mahramWithdraw": "Raqamni oʻchirish",
+    "mahramWithdrawn": "Oʻchirilgan"
   },
   "consent": {
     "title": "Roziliklar (majburiy)",

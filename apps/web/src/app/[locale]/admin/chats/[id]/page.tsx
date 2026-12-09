@@ -57,6 +57,55 @@ export default function AdminChatPage({ params }: { params: Promise<{ id: string
           ))}
           <p className="text-ink-3">{t('connectSpent', { n: chat.connectSpent })}</p>
         </Card>
+        {data.messages.some((m) => m.kind === 'MAHRAM_CONTACT') && (
+          <Card className="space-y-3 p-4">
+            <h3 className="font-semibold">{t('mahramShared')}</h3>
+            <p className="text-xs text-ink-3">{t('mahramWithdrawNote')}</p>
+            {data.messages
+              .filter((m) => m.kind === 'MAHRAM_CONTACT')
+              .map((m) => {
+                let c: { name?: string; contact?: string } = {};
+                try {
+                  c = JSON.parse(m.text);
+                } catch {
+                  /* yoksay */
+                }
+                const who = m.senderId === chat.match.male.id ? chat.match.male : chat.match.female;
+                return (
+                  <div key={m.id} className="space-y-2 rounded-card border border-line p-3 text-sm">
+                    <p>
+                      <span className="font-semibold">{who.profile?.displayName}</span> · {c.name}
+                    </p>
+                    {m.deletedAt ? (
+                      <Chip>{t('mahramWithdrawn')}</Chip>
+                    ) : (
+                      <>
+                        <p className="font-mono" dir="ltr">
+                          {c.contact}
+                        </p>
+                        <Button
+                          size="sm"
+                          variant="danger"
+                          className="w-full"
+                          onClick={async () => {
+                            setError(null);
+                            try {
+                              await api(`/admin/chats/${id}/mahram/${m.id}/withdraw`, { method: 'POST' });
+                              await mutate();
+                            } catch (e) {
+                              setError(errorText(e));
+                            }
+                          }}
+                        >
+                          {t('mahramWithdraw')}
+                        </Button>
+                      </>
+                    )}
+                  </div>
+                );
+              })}
+          </Card>
+        )}
         {chat.status === 'CLOSED' && me?.role === 'ADMIN' && (
           <Card className="space-y-3 p-4">
             <h3 className="font-semibold">{t('reopenChat')}</h3>

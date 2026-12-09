@@ -40,6 +40,7 @@ export class BlocksService {
     const match = await this.prisma.match.findUnique({ where: { maleId_femaleId: { maleId, femaleId } }, include: { chat: true } });
     if (match) {
       if (match.chat && match.chat.status !== 'CLOSED') await this.chats.close({ ...match.chat, match }, 'USER', viewer.id);
+      if (match.chat) await this.chats.withdrawAllMahram(match.chat.id, viewer.id);
       if (match.stage !== 'CLOSED') await this.prisma.match.update({ where: { id: match.id }, data: { stage: 'CLOSED', closedById: viewer.id, closedAt: new Date() } });
     }
     void this.notifications.refreshTelegramStatus(viewer.id);
