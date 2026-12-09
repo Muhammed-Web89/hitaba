@@ -1,0 +1,9 @@
+# Caddy, alan adı sunucuyu gösterdiğinde Let's Encrypt sertifikasını kendisi alır ve yeniler.
+hitaba.me {
+	redir https://www.hitaba.me{uri} permanent
+}
+
+www.hitaba.me {
+	encode zstd gzip
+	reverse_proxy web:3000
+}

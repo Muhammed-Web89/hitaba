@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import { RULES, type FeedCard, type FeedFilter, type PublicProfile } from '@hitaba/shared/client';
 import { BusyLikeDialog } from '@/components/BusyLikeDialog';
+import { FeedbackDialog } from '@/components/FeedbackDialog';
 import { Icon } from '@/components/icons';
 import { ProfileCard } from '@/components/ProfileView';
 import { StatusGate } from '@/components/StatusGate';
@@ -51,6 +52,8 @@ function Feed() {
   const [mutual, setMutual] = useState<string | null>(null);
   const [favorited, setFavorited] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const tf = useTranslations('feedback');
   const [reportOpen, setReportOpen] = useState(false);
   const [busyAsk, setBusyAsk] = useState(false);
   // İnceleme bekleyen kullanıcı salt okunur gezinir: beğenemez, sıra kaydırmayla ilerler.
@@ -151,6 +154,8 @@ function Feed() {
         <h1 className="text-xl font-semibold">{t('title')}</h1>
         <div className="flex items-center gap-1">
           {!readOnly && <IconButton icon="undo" label={t('undo')} onClick={undo} />}
+          {/* Uygulamaya dair şikâyet / öneri: Hitaba ekibine gider (kartdaki bayrak ise kişiyi şikâyet eder). */}
+          <IconButton icon="flag" label={tf('button')} onClick={() => setFeedbackOpen(true)} />
           <button type="button" onClick={() => setFiltersOpen(true)} className="glass glow inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold">
             <Icon name="filter" size={16} /> {t('filters')}
             {activeFilters > 0 && <span className="rounded-full bg-brand-500 px-1.5 text-xs text-brand-ink">{activeFilters}</span>}
@@ -300,6 +305,7 @@ function Feed() {
         </div>
       </Modal>
 
+      <FeedbackDialog open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
       {filter && filtersOpen && <FilterSheet onClose={() => setFiltersOpen(false)} value={filter} onApply={applyFilter} />}
       {card && reportOpen && <ReportDialog open={reportOpen} onClose={() => setReportOpen(false)} targetUserId={card.profile.userId} onBlocked={() => filter && void load(filter)} />}
     </div>
