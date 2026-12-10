@@ -7,3 +7,62 @@ www.hitaba.me {
 	encode zstd gzip
 	reverse_proxy web:3000
 }
+
+# --- Diğer siteler (/opt/sites altında; Vercel'den taşındı) ---
+
+(static) {
+	encode zstd gzip
+	file_server
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}
+
+islamidavetvakfi.com {
+	redir https://www.islamidavetvakfi.com{uri} permanent
+}
+
+www.islamidavetvakfi.com {
+	root * /srv/sites/idvakfi/out
+	redir /hakkimizda/ /tr/hakkimizda/ permanent
+	redir /kurumsal/ /tr/hakkimizda/ permanent
+	redir /organizasyon/ /tr/teskilat/ permanent
+	redir /hocalarimiz/ /tr/teskilat/ permanent
+	redir /faaliyetler/ /tr/faaliyetler/ permanent
+	redir /raporlar/ /tr/istisareler/ permanent
+	redir /makaleler/ /tr/makaleler/ permanent
+	redir /makaleler/*/ /tr/makaleler/ temporary
+	redir /uyelik/ /tr/uyelik/ permanent
+	redir /iletisim/ /tr/iletisim/ permanent
+	redir /ar/kurumsal/ /ar/hakkimizda/ permanent
+	redir /ar/organizasyon/ /ar/teskilat/ permanent
+	redir /ar/hocalarimiz/ /ar/teskilat/ permanent
+	redir /ar/raporlar/ /ar/istisareler/ permanent
+	import static
+}
+
+www.altis.solutions {
+	redir https://altis.solutions{uri} permanent
+}
+
+altis.solutions {
+	root * /srv/sites/altis-global
+	@private path /src/* /content/* /.git/* /README.md
+	respond @private 404
+	import static
+}
+
+vicdander.org {
+	redir https://www.vicdander.org{uri} permanent
+}
+
+www.vicdander.org {
+	root * /srv/sites/Vicdan
+	import static
+}
+
+amanahpartner.com, www.amanahpartner.com {
+	encode zstd gzip
+	reverse_proxy amanah:3000
+}

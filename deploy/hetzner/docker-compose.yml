@@ -7,6 +7,14 @@ services:
     restart: unless-stopped
     expose: ["3000"]
 
+  # Amanah Partners (Next.js) — kod /opt/sites/Amanah-Partners altında
+  amanah:
+    build:
+      context: /opt/sites/Amanah-Partners
+      dockerfile: Dockerfile.hetzner
+    restart: unless-stopped
+    expose: ["3000"]
+
   caddy:
     image: caddy:2
     restart: unless-stopped
@@ -15,7 +23,8 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
-    depends_on: [web]
+      - /opt/sites:/srv/sites:ro
+    depends_on: [web, amanah]
 
 volumes:
   caddy_data:
