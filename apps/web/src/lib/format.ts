@@ -7,6 +7,8 @@ import { ApiError } from './api';
 export const COUNTRY_CODES = [
   'UZ', 'KZ', 'KG', 'TJ', 'TM', 'AF', 'RU', 'TR', 'AZ', 'AE', 'SA', 'QA', 'KW', 'BH', 'OM', 'EG', 'JO', 'MA', 'DZ', 'TN',
   'PK', 'IN', 'BD', 'ID', 'MY', 'GB', 'DE', 'FR', 'NL', 'BE', 'SE', 'US', 'CA', 'AU',
+  'PL', 'CZ', 'SK', 'HU', 'RO', 'BG', 'LT', 'LV', 'EE', 'AT', 'CH', 'IT', 'ES', 'PT', 'GR', 'IE', 'NO', 'DK', 'FI',
+  'BY', 'UA', 'GE', 'KR', 'JP', 'CN',
 ] as const;
 
 export const LANGUAGE_CODES = ['uz', 'ru', 'tr', 'en', 'ar', 'kk', 'ky', 'tg', 'fa', 'ur', 'de', 'fr'] as const;
@@ -21,7 +23,10 @@ const UZ_REGIONS: Record<string, string> = {
   KW: 'Quvayt', BH: 'Bahrayn', OM: 'Ummon', EG: 'Misr', JO: 'Iordaniya', MA: 'Marokash', DZ: 'Jazoir', TN: 'Tunis',
   PK: 'Pokiston', IN: 'Hindiston', BD: 'Bangladesh', ID: 'Indoneziya', MY: 'Malayziya', GB: 'Buyuk Britaniya',
   DE: 'Germaniya', FR: 'Fransiya', NL: 'Niderlandiya', BE: 'Belgiya', SE: 'Shvetsiya', US: 'Amerika Qoʻshma Shtatlari',
-  CA: 'Kanada', AU: 'Avstraliya',
+  CA: 'Kanada', AU: 'Avstraliya', PL: 'Polsha', CZ: 'Chexiya', SK: 'Slovakiya', HU: 'Vengriya', RO: 'Ruminiya',
+  BG: 'Bolgariya', LT: 'Litva', LV: 'Latviya', EE: 'Estoniya', AT: 'Avstriya', CH: 'Shveytsariya', IT: 'Italiya',
+  ES: 'Ispaniya', PT: 'Portugaliya', GR: 'Gretsiya', IE: 'Irlandiya', NO: 'Norvegiya', DK: 'Daniya', FI: 'Finlandiya',
+  BY: 'Belarus', UA: 'Ukraina', GE: 'Gruziya', KR: 'Janubiy Koreya', JP: 'Yaponiya', CN: 'Xitoy',
 };
 const UZ_LANGUAGES: Record<string, string> = {
   uz: 'oʻzbek', ru: 'rus', tr: 'turk', en: 'ingliz', ar: 'arab', kk: 'qozoq', ky: 'qirgʻiz', tg: 'tojik', fa: 'fors',
