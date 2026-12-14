@@ -208,12 +208,18 @@ export interface ServerToClientEvents {
   'message:updated': (m: ChatMessage) => void;
   'chat:updated': (c: { chatId: string; status: ChatStatus; pausedReason: string | null }) => void;
   'notification:new': (n: NotificationItem) => void;
+  /** Karşı taraf yazdı ama alıcı o sohbete bakmıyor: uygulama içinde uyarı gösterilir. */
+  'message:alert': (p: { chatId: string; name: string }) => void;
+  /** Sohbet bildirimleri okundu sayıldı; sayaçlar tazelensin. */
+  'notification:read': (p: { chatId: string }) => void;
   'message:held': (p: { chatId: string; clientId: string | null; signals: string[] }) => void;
 }
 
 export interface ClientToServerEvents {
   'chat:join': (chatId: string, ack: (res: { ok: boolean; error?: string }) => void) => void;
   'chat:leave': (chatId: string) => void;
+  /** Uygulama ekranda mı (true) yoksa arka planda mı (false). */
+  presence: (visible: boolean) => void;
   'message:send': (
     payload: { chatId: string; text: string; clientId?: string },
     ack: (res: { ok: boolean; message?: ChatMessage; error?: string }) => void,

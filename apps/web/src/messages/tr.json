@@ -699,6 +699,7 @@
       "mutual_match": "Yeni bir karşılıklı ilginiz var.",
       "photo_approved": "Onayladı — sohbet açabilirsiniz.",
       "chat_requested": "Sohbeti başlatmanızı istedi.",
+      "chat_message": "{name} size mesaj yazdı",
       "chat_opened": "Sizin için yeni bir sohbet açıldı.",
       "chat_closed": "Bir sohbet kapandı.",
       "silence_reminder": "Sohbetinizde bir süredir mesaj yok.",

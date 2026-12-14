@@ -699,6 +699,7 @@
       "mutual_match": "You have a new mutual interest.",
       "photo_approved": "She approved — you can open a chat.",
       "chat_requested": "She asked you to start the chat.",
+      "chat_message": "New message from {name}",
       "chat_opened": "A new chat was opened for you.",
       "chat_closed": "A chat was closed.",
       "silence_reminder": "Your chat has been quiet for a while.",

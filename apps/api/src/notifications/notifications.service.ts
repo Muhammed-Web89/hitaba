@@ -22,6 +22,7 @@ export type NotificationType =
   | 'photo_view_declined'
   | 'chat_requested'
   | 'chat_opened'
+  | 'chat_message'
   | 'chat_paused'
   | 'chat_resumed'
   | 'chat_extended'
@@ -50,6 +51,7 @@ const TG_TEXT: Record<string, Partial<Record<NotificationType, string>>> = {
     mutual_match: 'Sizda yangi o‘zaro qiziqish bor.',
     photo_approved: 'Suratingiz tasdiqlandi — endi suhbat boshlashingiz mumkin.',
     chat_requested: 'Sizdan suhbatni boshlashingizni so‘rashdi.',
+    chat_message: 'Sizga Hitabada yangi xabar keldi. Oʻqish uchun ilovani oching.',
     chat_opened: 'Siz uchun yangi suhbat ochildi.',
     silence_reminder: 'Suhbatingizda bir muddatdan beri xabar yo‘q.',
     chat_closed: 'Suhbatingiz yopildi.',
@@ -74,6 +76,7 @@ const TG_TEXT: Record<string, Partial<Record<NotificationType, string>>> = {
     mutual_match: 'У вас новая взаимная симпатия.',
     photo_approved: 'Ваше фото одобрено — теперь вы можете начать чат.',
     chat_requested: 'Вас просят начать чат.',
+    chat_message: 'Вам пришло новое сообщение в Хитабе. Откройте приложение, чтобы прочитать.',
     chat_opened: 'Для вас открыт новый чат.',
     silence_reminder: 'В вашем чате давно нет сообщений.',
     chat_closed: 'Ваш чат закрыт.',
@@ -98,6 +101,7 @@ const TG_TEXT: Record<string, Partial<Record<NotificationType, string>>> = {
     mutual_match: 'Yeni bir karşılıklı ilginiz var.',
     photo_approved: 'Fotoğrafınız onaylandı — artık sohbet başlatabilirsiniz.',
     chat_requested: 'Sizden sohbeti başlatmanız isteniyor.',
+    chat_message: "Hitaba'da size yeni bir mesaj geldi. Okumak için uygulamayı açın.",
     chat_opened: 'Sizin için yeni bir sohbet açıldı.',
     silence_reminder: 'Sohbetinizde bir süredir mesaj yok.',
     chat_closed: 'Sohbetiniz kapatıldı.',
@@ -122,6 +126,7 @@ const TG_TEXT: Record<string, Partial<Record<NotificationType, string>>> = {
     mutual_match: 'You have a new mutual interest.',
     photo_approved: 'Your photo was approved — you can now start a chat.',
     chat_requested: 'You have been asked to start a chat.',
+    chat_message: 'You have a new message on Hitaba. Open the app to read it.',
     chat_opened: 'A new chat has been opened for you.',
     silence_reminder: 'Your chat has been quiet for a while.',
     chat_closed: 'Your chat was closed.',
@@ -146,6 +151,7 @@ const TG_TEXT: Record<string, Partial<Record<NotificationType, string>>> = {
     mutual_match: 'لديك اهتمام متبادل جديد.',
     photo_approved: 'تمت الموافقة على صورتك — يمكنك الآن بدء المحادثة.',
     chat_requested: 'طُلب منك بدء المحادثة.',
+    chat_message: 'وصلتك رسالة جديدة في هتابة. افتح التطبيق لقراءتها.',
     chat_opened: 'تم فتح محادثة جديدة لك.',
     silence_reminder: 'لا توجد رسائل في محادثتك منذ مدة.',
     chat_closed: 'تم إغلاق محادثتك.',
@@ -196,6 +202,52 @@ export class NotificationsService {
     }
     void this.refreshTelegramStatus(userId);
     return n;
+  }
+
+  /** Aynı sohbete art arda gelen mesajlar tek bildirim açsın. */
+  private readonly alerting = new Set<string>();
+
+  /**
+   * Alıcı sohbete bakmıyorken gelen mesaj. Okunana dek sohbet başına tek bildirim ve tek Telegram uyarısı;
+   * uygulama ekrandaysa Telegram'a yazılmaz (uygulama içi uyarı yeter), sonradan çıkıp yeni mesaj gelirse yazılır.
+   * Mesajın içeriği ve yazanın adı Telegram'a gitmez.
+   */
+  async chatMessage(userId: string, chatId: string, name: string, present: boolean) {
+    const key = `${userId}:${chatId}`;
+    if (this.alerting.has(key)) return;
+    this.alerting.add(key);
+    try {
+      const open = await this.prisma.notification.findFirst({
+        where: { userId, type: 'chat_message', readAt: null, data: { path: ['chatId'], equals: chatId } },
+      });
+      const sendTelegram = !present && !(open?.data as { telegram?: boolean } | undefined)?.telegram;
+      if (open && !sendTelegram) return;
+      const data = { chatId, name, telegram: sendTelegram };
+      if (open) await this.prisma.notification.update({ where: { id: open.id }, data: { data } });
+      else {
+        const n = await this.prisma.notification.create({ data: { userId, type: 'chat_message', data } });
+        this.realtime.toUser(userId, 'notification:new', toNotificationItem(n));
+      }
+      if (sendTelegram) {
+        const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { telegramId: true, locale: true } });
+        const text = user && (TG_TEXT[user.locale] ?? TG_TEXT.en).chat_message;
+        if (user?.telegramId && text) void this.telegram.sendMessage(user.telegramId, `💬 ${text}`, OPEN_LABEL[user.locale] ?? OPEN_LABEL.en);
+      }
+      if (!open) void this.refreshTelegramStatus(userId);
+    } finally {
+      this.alerting.delete(key);
+    }
+  }
+
+  /** Sohbet açıldı: o sohbetin mesaj bildirimleri okunmuş sayılır; sonraki mesaj yeniden uyarır. */
+  async markChatRead(userId: string, chatId: string) {
+    const { count } = await this.prisma.notification.updateMany({
+      where: { userId, type: 'chat_message', readAt: null, data: { path: ['chatId'], equals: chatId } },
+      data: { readAt: new Date() },
+    });
+    if (!count) return;
+    this.realtime.toUser(userId, 'notification:read', { chatId });
+    void this.refreshTelegramStatus(userId);
   }
 
   /**

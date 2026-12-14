@@ -699,6 +699,7 @@
       "mutual_match": "Sizda yangi oʻzaro qiziqish bor.",
       "photo_approved": "U tasdiqladi — suhbat ochishingiz mumkin.",
       "chat_requested": "U suhbatni boshlashingizni soʻradi.",
+      "chat_message": "{name} sizga xabar yozdi",
       "chat_opened": "Siz uchun yangi suhbat ochildi.",
       "chat_closed": "Suhbat yopildi.",
       "silence_reminder": "Suhbatingizda bir muddatdan beri xabar yoʻq.",

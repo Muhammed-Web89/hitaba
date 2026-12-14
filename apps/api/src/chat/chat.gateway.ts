@@ -12,10 +12,11 @@ import type { Namespace, Socket } from 'socket.io';
 import { sendMessageSchema } from '@hitaba/shared';
 import { AuthGuard } from '../auth/guards';
 import { env } from '../config/env';
+import { NotificationsService } from '../notifications/notifications.service';
 import { chatRoom, chatWatchRoom, RealtimeService, userRoom } from '../realtime/realtime.service';
 import { ChatService } from './chat.service';
 
-type AuthedSocket = Socket & { data: { user: User } };
+type AuthedSocket = Socket & { data: { user: User; visible?: boolean } };
 
 @WebSocketGateway({ namespace: '/chat', cors: { origin: env.WEB_ORIGIN.split(','), credentials: true } })
 export class ChatGateway implements OnGatewayInit, OnGatewayConnection {
@@ -25,15 +26,17 @@ export class ChatGateway implements OnGatewayInit, OnGatewayConnection {
     private readonly auth: AuthGuard,
     private readonly chats: ChatService,
     private readonly realtime: RealtimeService,
+    private readonly notifications: NotificationsService,
   ) {}
 
   afterInit(nsp: Namespace) {
     this.realtime.attach(nsp);
     nsp.use(async (socket, next) => {
       try {
-        const token = (socket.handshake.auth as { token?: string })?.token;
+        const { token, visible } = (socket.handshake.auth ?? {}) as { token?: string; visible?: boolean };
         if (!token) throw new Error('no token');
         socket.data.user = await this.auth.userFromToken(token);
+        if (typeof visible === 'boolean') socket.data.visible = visible;
         next();
       } catch {
         next(new Error('unauthorized'));
@@ -52,6 +55,7 @@ export class ChatGateway implements OnGatewayInit, OnGatewayConnection {
       if (user.role === 'USER') {
         await this.chats.participantChat(user, String(chatId));
         await socket.join(chatRoom(chatId));
+        if (socket.data.visible !== false) await this.notifications.markChatRead(user.id, String(chatId));
       } else {
         await this.chats.transcriptForModerator(user, String(chatId));
         await socket.join(chatWatchRoom(chatId));
@@ -66,6 +70,17 @@ export class ChatGateway implements OnGatewayInit, OnGatewayConnection {
   async leave(@ConnectedSocket() socket: AuthedSocket, @MessageBody() chatId: string) {
     await socket.leave(chatRoom(String(chatId)));
     await socket.leave(chatWatchRoom(String(chatId)));
+  }
+
+  /** Uygulama öne geldi / arka plana geçti. Açık sohbete dönülünce o sohbetin bildirimleri okunmuş sayılır. */
+  @SubscribeMessage('presence')
+  async presence(@ConnectedSocket() socket: AuthedSocket, @MessageBody() visible: unknown) {
+    socket.data.visible = visible === true;
+    if (!socket.data.visible) return;
+    const prefix = chatRoom('');
+    for (const room of socket.rooms) {
+      if (room.startsWith(prefix)) await this.notifications.markChatRead(socket.data.user.id, room.slice(prefix.length));
+    }
   }
 
   @SubscribeMessage('message:send')

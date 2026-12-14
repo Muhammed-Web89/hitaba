@@ -7,6 +7,7 @@ import type { NotificationItem } from '@hitaba/shared/client';
 import { ActiveChatBanner } from '@/components/ActiveChatBanner';
 import { Icon, type IconName } from '@/components/icons';
 import { Logo } from '@/components/Logo';
+import { MessageToast } from '@/components/MessageToast';
 import { ReviewBadge } from '@/components/StatusGate';
 import { TelegramReopenHint } from '@/components/TelegramReopenHint';
 import { ThemeToggleButton } from '@/components/ThemeToggle';
@@ -50,17 +51,21 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     const s = getSocket();
     const onNote = () => void mutate();
     s?.on('notification:new', onNote);
+    s?.on('notification:read', onNote);
     return () => {
       s?.off('notification:new', onNote);
+      s?.off('notification:read', onNote);
     };
   }, [me, mutate]);
 
   if (!me || me.role !== 'USER') return <PageLoader />;
 
+  const unreadChats = notes?.items.filter((n) => n.type === 'chat_message' && !n.readAt).length ?? 0;
   const inChat = /^\/app\/chats\/[^/]+$/.test(pathname);
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-lg flex-col">
+      <MessageToast />
       {!inChat && (
         <header className="glass sticky top-0 z-20 flex h-14 items-center justify-between border-b px-4">
           <div className="flex items-center gap-2">
@@ -117,7 +122,14 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                       active ? 'text-brand-500 [&_svg]:drop-shadow-[0_0_8px_var(--brand-500)]' : 'text-ink-3 hover:text-ink-2',
                     )}
                   >
-                    <Icon name={n.icon} size={22} />
+                    <span className="relative">
+                      <Icon name={n.icon} size={22} />
+                      {n.key === 'chats' && unreadChats > 0 && (
+                        <span className="absolute -end-2 -top-1 min-w-4 rounded-full bg-danger px-1 text-center text-[10px] font-bold leading-4 text-white">
+                          {unreadChats > 9 ? '9+' : unreadChats}
+                        </span>
+                      )}
+                    </span>
                     {t(n.key)}
                   </Link>
                 </li>

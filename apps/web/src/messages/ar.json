@@ -699,6 +699,7 @@
       "mutual_match": "لديك اهتمام متبادل جديد.",
       "photo_approved": "وافقت — يمكنك فتح المحادثة.",
       "chat_requested": "طلبت منك بدء المحادثة.",
+      "chat_message": "رسالة جديدة من {name}",
       "chat_opened": "فُتحت لك محادثة جديدة.",
       "chat_closed": "أُغلقت محادثة.",
       "silence_reminder": "لا رسائل في محادثتك منذ مدة.",

@@ -1,4 +1,5 @@
 import { API_URL } from './api';
+import { setAppActive } from './socket';
 import { TELEGRAM_SDK_URL } from './telegram-sdk';
 
 /** Telegram Mini App WebApp API'sinin kullandığımız kısmı. */
@@ -147,6 +148,8 @@ export function setupTelegramWebApp(wa: TelegramWebApp) {
     if (e?.isStateStable && (!wa.isExpanded || (mobile && !wa.isFullscreen))) grow();
   });
   wa.onEvent?.('activated', grow);
+  wa.onEvent?.('activated', () => setAppActive(true));
+  wa.onEvent?.('deactivated', () => setAppActive(false));
   diagnose(wa, platform);
 }
 

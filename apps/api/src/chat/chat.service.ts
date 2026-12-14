@@ -79,7 +79,10 @@ export class ChatService implements OnModuleInit {
           data: { state: approved ? 'DELIVERED' : 'REJECTED' },
           include: { reactions: true },
         });
-        if (approved) this.realtime.toChat(msg.chatId, 'message:new', toChatMessage(msg));
+        if (approved) {
+          this.realtime.toChat(msg.chatId, 'message:new', toChatMessage(msg));
+          if (msg.senderId) void this.alertRecipient(msg.chatId, msg.senderId);
+        }
         else this.realtime.toChat(msg.chatId, 'message:updated', toChatMessage(msg));
         // Uyarı: mesaj iletilmez, gönderen engellenmez; sohbette herkese hatırlatma, gönderene kişisel uyarı.
         if (warn && msg.senderId) {
@@ -435,8 +438,28 @@ export class ChatService implements OnModuleInit {
       }),
     ]);
     this.realtime.toChat(chatId, 'message:new', toChatMessage(msg));
+    void this.alertRecipient(chatId, viewer.id);
     if (sentToday + 1 === RULES.chatDailyMessages) await this.dailyPauseNotice(chatId, viewer);
     return toChatMessage(msg);
+  }
+
+  /** Karşı taraf sohbete bakmıyorsa haber verir: uygulamadaysa ekranda, değilse Telegram'dan. Hata gönderimi bozmaz. */
+  private async alertRecipient(chatId: string, senderId: string) {
+    try {
+      // Yazan kişi sohbeti okumuş demektir.
+      await this.notifications.markChatRead(senderId, chatId);
+      const chat = await this.prisma.chat.findUnique({ where: { id: chatId }, include: { match: true } });
+      if (!chat) return;
+      const recipientId = chat.match.maleId === senderId ? chat.match.femaleId : chat.match.maleId;
+      const { viewing, present } = await this.realtime.presence(recipientId, chatId);
+      if (viewing) return;
+      const sender = await this.prisma.profile.findUnique({ where: { userId: senderId }, select: { displayName: true } });
+      const name = sender?.displayName || 'Hitaba';
+      this.realtime.toUser(recipientId, 'message:alert', { chatId, name });
+      await this.notifications.chatMessage(recipientId, chatId, name, present);
+    } catch (e) {
+      this.log.warn(`message alert failed: ${(e as Error).message}`);
+    }
   }
 
   /** Bugün (yazanın yerel günü) bu sohbette yazdığı mesajlar; tutulan ve silinenler dahil. */
