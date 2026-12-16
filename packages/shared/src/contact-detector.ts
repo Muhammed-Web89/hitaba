@@ -49,6 +49,8 @@ const CONTACT_PREFIX = [
   'numara', 'iletisim', 'irtibat', 'hesab',
   // en
   'number', 'phone', 'contact', 'account', 'handle', 'username',
+  // Arama: "qoʻngʻiroq qilaman", "звонок"
+  'qongiroq', 'qongir', 'кунгир', 'қунгир', 'конгир', 'қонгир', 'звонок', 'arama', 'call',
   // ar
   // Kısaltılmış/bozuk yazımlar: "telegdan yozin", "телегдан", "whatsappga", "вотсапга"
   'teleg', 'телег', 'telgram', 'tlgrm', 'whats', 'vatsap', 'votsap',
@@ -90,6 +92,8 @@ const INTENT_WINDOW = 3;
 
 const REQUEST_PREFIX = [
   // uz: ber-, yubor-, tashla-, yoz-, qoldir-, ayt-, ulash-, olib
+  // Arama isteği: "telefon qilsam boʻladimi", "tel qilib", "позвоню"
+  'qil', 'kil', 'қил', 'кил', 'звон', 'позвон', 'созвон', 'call',
   'ber', 'yubor', 'jonat', 'tashla', 'yoz', 'qoldir', 'ayt', 'ulash', 'olib', 'oling',
   'бер', 'юбор', 'жўнат', 'жонат', 'ташла', 'ёз', 'қолдир', 'колдир', 'айт', 'улаш', 'олиб', 'олинг',
   // ru
@@ -102,7 +106,7 @@ const REQUEST_PREFIX = [
   'اعط', 'أعط', 'ارسل', 'أرسل', 'ابعث', 'اكتب', 'شارك', 'هات',
 ];
 // "at" (tr: numaranı at) kısa olduğu için yalnızca kendisi; "bormi" (bor mi?) da soru biçimiyle istek sayılır.
-const REQUEST_EXACT = ['at', 'atar', 'atarmisin', 'atin', 'bormi', 'борми', 'dm'];
+const REQUEST_EXACT = ['at', 'atar', 'atarmisin', 'atin', 'bormi', 'борми', 'dm', 'ararim', 'arar', 'arayim', 'arayayim', 'arasam', 'arayin'];
 
 const PROFANITY_PREFIX = [
   // ru
@@ -204,6 +208,8 @@ export function scanForContactInfo(raw: string): ContactScanResult {
 
   // @handle (e-posta değilse)
   if (/(^|[^a-z0-9.])@[a-z0-9_]{3,}/.test(text)) signals.add('HANDLE');
+  // @ olmadan yazılmış kullanıcı adı: "Zubeyr2001", "ali_vali" (harf + en az iki rakam ya da alt çizgi)
+  if (/(^|[^a-z0-9_@.])([a-z]{3,}[a-z_]*\d{2,}[a-z0-9_]*|[a-z0-9]+_[a-z0-9_]+)(?![a-z0-9_])/.test(text)) signals.add('HANDLE');
 
   // Telefon: rakamları kelimelerden çevir, ayırıcıları kaldır, 7+ ardışık rakam ara
   const digitsOnly = digitWordsToDigits(text).replace(/[\s.\-()_/|+*]+/g, '');

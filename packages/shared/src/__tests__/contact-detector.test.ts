@@ -43,6 +43,7 @@ test('emails, urls, handles', () => {
   assert.ok(scanForContactInfo('https://example.org/x').signals.includes('URL'));
   assert.ok(scanForContactInfo('menga yozing @ali_vali').signals.includes('HANDLE'));
   assert.ok(scanForContactInfo('insta: ali_vali95').signals.includes('MESSENGER'));
+  for (const h of ['Zubeyr2001', 'shu yerdan yozing ali_vali', 'Abdulloh95']) assert.ok(scanForContactInfo(h).signals.includes('HANDLE'), h);
 });
 
 test('age calculation respects birthday', () => {
@@ -84,6 +85,11 @@ test('asking for or offering contact details is held', () => {
     'xuddi shunday yozing chiqadi',
     'ismimni qidiring',
     'вотсапда борман',
+    // Telefonla arama isteği
+    'Unda hozir telefon qilsam boladimi',
+    'Yoki tel qilib bolmaydimi bu yirdan',
+    'qongiroq qilaymi',
+    'давайте я вам позвоню по телефону',
   ]) {
     assert.ok(scanForContactInfo(s).signals.includes('INTENT'), s);
   }
@@ -103,6 +109,8 @@ test('contact words alone do not hold the chat', () => {
     'Иложи буса валий ракамини берсез',
     'Валий рақами бериш керекми ёки ўзиз юборасми',
     'Aloqadamisiz?',
+    'Telda gaplawa olmimn lkn yozolamn',
+    'Valiyingizga telefon qilsam boladimi',
   ]) {
     assert.ok(!scanForContactInfo(s).signals.includes('INTENT'), s);
   }
