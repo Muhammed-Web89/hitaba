@@ -661,7 +661,7 @@
     "packages": "Packages",
     "connects": "{n, plural, one {connect} other {connects}}",
     "buy": "Buy",
-    "devNote": "Payment with Telegram Stars works inside the Telegram Mini App. In the development environment purchases are simulated.",
+    "devNote": "Paying with Stars works only inside Telegram. Tap “Buy” and Hitaba opens in Telegram — finish the purchase there.",
     "history": "History",
     "noHistory": "No transactions yet.",
     "tx": {

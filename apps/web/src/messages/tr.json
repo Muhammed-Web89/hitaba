@@ -661,7 +661,7 @@
     "packages": "Paketler",
     "connects": "jeton",
     "buy": "Satın al",
-    "devNote": "Telegram Yıldızları (Stars) ile ödeme Telegram mini uygulaması içinde çalışır. Test ortamında satın almalar gerçek ödeme alınmadan yapılır.",
+    "devNote": "Yıldız ile ödeme yalnızca Telegram içinde çalışır. «Satın al»a basınca Hitaba Telegram’da açılır — alımı orada yapın.",
     "history": "Geçmiş",
     "noHistory": "Henüz işlem yok.",
     "tx": {

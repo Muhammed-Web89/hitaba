@@ -12,9 +12,9 @@ import { PrismaService } from '../prisma/prisma.service';
 import type { AccessPayload } from './guards';
 import { verifyTelegramInitData, verifyTelegramLoginWidget } from './telegram-init-data';
 
-/** Hoş geldin: yeni erkek hesaba ilk sohbet için 1 ücretsiz jeton (kadınlar jeton harcamaz). */
+/** Hoş geldin: yeni erkek hesaba RULES.welcomeConnects jeton (0 ise verilmez; kadınlar jeton harcamaz). */
 function welcomeBonus(gender: User['gender']): Pick<Prisma.UserCreateInput, 'connectBalance' | 'connectTxs'> {
-  if (gender !== 'MALE') return {};
+  if (gender !== 'MALE' || RULES.welcomeConnects <= 0) return {};
   return {
     connectBalance: RULES.welcomeConnects,
     connectTxs: { create: { amount: RULES.welcomeConnects, type: 'BONUS', note: 'welcome' } },

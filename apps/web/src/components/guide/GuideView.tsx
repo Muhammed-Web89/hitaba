@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { CONNECT_PACKAGES } from '@hitaba/shared/client';
+import { CONNECT_PACKAGES, STAR_USD } from '@hitaba/shared/client';
 import { getGuide, type GuideTopic } from '@/content/guide';
 import { fill, TELEGRAM_BOT_URL } from '@/content/site';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -362,6 +362,23 @@ function PaymentGuide() {
         </Link>
       </Reveal>
 
+      <Section id="stars">
+        <Reveal className="glass rounded-[24px] border p-6">
+          <p className="font-serif text-2xl font-semibold">{P.stars.title}</p>
+          <p className="mt-2 text-lg text-ink-2">{fill(P.stars.what)}</p>
+          <p className="mt-5 font-semibold">{P.stars.howTitle}</p>
+          <ol className="mt-2 grid gap-2">
+            {P.stars.how.map((x, k) => (
+              <li key={x} className="flex items-start gap-3">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-alt text-sm font-bold">{k + 1}</span>
+                <span className="pt-0.5">{fill(x)}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 rounded-card bg-accent/15 p-3 text-[15px]">💳 {P.stars.noCard}</p>
+        </Reveal>
+      </Section>
+
       <Section id="steps">
         <div className="grid items-start gap-8 sm:grid-cols-[0.9fr_1.1fr]">
           <div className="sm:sticky sm:top-28">
@@ -419,6 +436,16 @@ function PaymentGuide() {
         </div>
       </Section>
 
+      <Section id="bonus">
+        <Reveal className="rounded-[24px] bg-brand-50 p-6">
+          <p className="font-serif text-2xl font-semibold">{P.bonus.title}</p>
+          <p className="mt-2 text-lg text-ink-2">{fill(P.bonus.text)}</p>
+          <div className="mt-4">
+            <GoLink href="/app/wallet">👛 {P.bonus.cta}</GoLink>
+          </div>
+        </Reveal>
+      </Section>
+
       <Section id="prices">
         <H2>{P.prices.title}</H2>
         <div className="mt-6 grid grid-cols-3 gap-3">
@@ -443,6 +470,7 @@ function PaymentGuide() {
                   ) : (
                     <span className="mt-2 text-lg font-bold text-accent">⭐ {p.stars}</span>
                   )}
+                  <span className="text-sm font-semibold text-ink-2">{fill(P.prices.approx, { d: Math.round(p.stars * STAR_USD) })}</span>
                   <span className="mt-1 text-xs text-ink-3">{fill(P.prices.perCoin, { n: Math.round(p.stars / p.connects) })}</span>
                 </div>
               </Reveal>
@@ -476,10 +504,10 @@ function PaymentGuide() {
             <Reveal key={f.q}>
               <details className="glass group rounded-card border p-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-lg font-semibold">
-                  ❓ {f.q}
+                  ❓ {fill(f.q)}
                   <Icon name="chevronDown" size={18} className="shrink-0 transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="mt-2 text-ink-2">{f.a}</p>
+                <p className="mt-2 text-ink-2">{fill(f.a)}</p>
               </details>
             </Reveal>
           ))}

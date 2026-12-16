@@ -21,7 +21,7 @@ type Who = 'man' | 'woman';
 /** Paketin şu anki fiyatı: cüzdan sayfasıyla aynı kural (lansman > tanışma indirimi > liste). */
 export function packageOffer(p: (typeof CONNECT_PACKAGES)[number]): { price: number; promo: 'launch' | 'intro' | null } {
   if (LAUNCH_OFFER.active && p.id === LAUNCH_OFFER.packageId) return { price: 0, promo: 'launch' };
-  if (p.id === INTRO_OFFER.packageId) return { price: INTRO_OFFER.stars, promo: 'intro' };
+  if (INTRO_OFFER.active && p.id === INTRO_OFFER.packageId) return { price: INTRO_OFFER.stars, promo: 'intro' };
   return { price: p.stars, promo: null };
 }
 

@@ -1,4 +1,4 @@
-import { CONNECT_PACKAGES, INTRO_OFFER, RULES } from '@hitaba/shared/client';
+import { CONNECT_PACKAGES, INTRO_OFFER, RULES, STAR_USD, TELEGRAM_CHANNEL } from '@hitaba/shared/client';
 import ar from './ar';
 import en from './en';
 import ru from './ru';
@@ -19,7 +19,10 @@ export const SITE_VARS: Record<string, number> = {
   likes: RULES.maleDailyFreeLikes,
   femaleLikes: RULES.femaleDailyLikes,
   chatCost: RULES.chatOpenCost,
-  welcome: RULES.welcomeConnects,
+  /** Ücretsiz jeton artık yalnızca Telegram kanalı ödülüyle verilir. */
+  welcome: TELEGRAM_CHANNEL.bonusConnects,
+  price: CONNECT_PACKAGES[0].stars,
+  usd: Math.round(CONNECT_PACKAGES[0].stars * STAR_USD),
   witnesses: RULES.maxWitnesses,
   wives: RULES.maxCurrentWives,
   maxPhotos: RULES.maxPhotos,

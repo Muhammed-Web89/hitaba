@@ -46,7 +46,7 @@ export class ConnectsService {
   /** Paketin bu kullanıcı için geçerli fiyatı ve hangi kampanyadan geldiği (indirim sunucuda hesaplanır). */
   private offerFor(pkg: (typeof CONNECT_PACKAGES)[number], introUsed: boolean): { price: number; promo: 'launch' | 'intro' | null } {
     if (LAUNCH_OFFER.active && pkg.id === LAUNCH_OFFER.packageId) return { price: 0, promo: 'launch' };
-    if (pkg.id === INTRO_OFFER.packageId && !introUsed) return { price: INTRO_OFFER.stars, promo: 'intro' };
+    if (INTRO_OFFER.active && pkg.id === INTRO_OFFER.packageId && !introUsed) return { price: INTRO_OFFER.stars, promo: 'intro' };
     return { price: pkg.stars, promo: null };
   }
 

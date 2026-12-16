@@ -98,8 +98,12 @@ export interface GuideContent {
   payment: {
     hero: GuideHero;
     women: string;
+    /** Yıldız nedir, nasıl alınır, kart geçmezse ne yapılır (hiç bilmeyen için). */
+    stars: { title: string; what: string; howTitle: string; how: string[]; noCard: string };
     steps: Array<GuideItem & { cta?: string }>;
-    prices: { title: string; perCoin: string; best: string };
+    /** Ücretsiz jetonun tek yolu: kanal ödülü. */
+    bonus: { title: string; text: string; cta: string };
+    prices: { title: string; perCoin: string; best: string; approx: string };
     refund: { title: string; items: string[]; note: string; link: string };
     faq: Array<{ q: string; a: string }>;
     end: GuideEnd;

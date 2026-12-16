@@ -286,7 +286,7 @@ export function Hero({ eyebrow, title, lead, badges, art }: { eyebrow: string; t
       <Reveal>
         <span className="inline-block rounded-full border border-accent px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-accent">{eyebrow}</span>
         <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.08] sm:text-5xl">{title}</h1>
-        <p className="mt-3 text-xl text-ink-2">{lead}</p>
+        <p className="mt-3 text-xl text-ink-2">{fill(lead)}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {badges.map((b, k) => (
             <span key={b} className="guide-float rounded-full border border-line bg-surface-alt px-3 py-1.5 text-sm font-semibold" style={{ animationDelay: `${k * 0.4}s` }}>

@@ -661,7 +661,7 @@
     "packages": "Paketlar",
     "connects": "tanga",
     "buy": "Sotib olish",
-    "devNote": "Telegram yulduzlari (Stars) bilan toʻlov faqat Telegram mini-ilovasi ichida ishlaydi. Sinov muhitida xaridlar haqiqiy toʻlovsiz amalga oshiriladi.",
+    "devNote": "Toʻlov Telegram yulduzlari bilan faqat Telegram ichida ishlaydi. «Sotib olish» ni bossangiz, Hitaba Telegram’da ochiladi — xaridni oʻsha yerda qiling.",
     "history": "Tarix",
     "noHistory": "Hali amaliyotlar yoʻq.",
     "tx": {

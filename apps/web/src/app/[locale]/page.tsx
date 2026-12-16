@@ -162,7 +162,7 @@ export default async function Landing({ params }: { params: Promise<{ locale: st
               {CONNECT_PACKAGES.map((p) => {
                 // Lansman kampanyası açıkken tanışma indirimi yerine o gösterilir.
                 const launch = LAUNCH_OFFER.active && p.id === LAUNCH_OFFER.packageId;
-                const intro = launch || (!LAUNCH_OFFER.active && p.id === INTRO_OFFER.packageId);
+                const intro = launch || (!LAUNCH_OFFER.active && INTRO_OFFER.active && p.id === INTRO_OFFER.packageId);
                 return (
                   <div key={p.id} className={`relative rounded-card border p-4 pt-5 text-center ${intro ? 'border-accent/70 shadow-[0_0_24px_-8px_var(--accent-500)]' : 'border-line'}`}>
                     {intro && (
@@ -184,7 +184,7 @@ export default async function Landing({ params }: { params: Promise<{ locale: st
                 );
               })}
             </div>
-            <p className="mt-4 text-xs text-ink-3">{fill(LAUNCH_OFFER.active ? L.launchNote : L.introNote)}</p>
+            {(LAUNCH_OFFER.active || INTRO_OFFER.active) && <p className="mt-4 text-xs text-ink-3">{fill(LAUNCH_OFFER.active ? L.launchNote : L.introNote)}</p>}
             <p className="mt-1 text-xs text-ink-3">{fill(L.welcomeNote)}</p>
           </div>
         </div>

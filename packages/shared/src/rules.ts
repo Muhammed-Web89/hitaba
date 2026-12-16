@@ -28,8 +28,8 @@ export const RULES = {
 
   maxWitnesses: 2,
 
-  /** Yeni erkek hesaba ilk sohbet için hediye jeton. */
-  welcomeConnects: 1,
+  /** Yeni erkek hesaba hediye jeton. 0: ücretsiz jeton yalnızca kanal ödülüyle (TELEGRAM_CHANNEL) verilir. */
+  welcomeConnects: 0,
 
   chatOpenCost: 1,
   chatReopenCost: 1,
@@ -53,12 +53,18 @@ export const RULES = {
 
 export type Reaction = (typeof RULES.reactions)[number];
 
-/** Çok alan daha uygun alır: jeton başı 400 → 350 → 300 Yıldız. */
+/**
+ * Çok alan daha uygun alır: jeton başı 200 → 175 → 150 Yıldız. Kullanıcı 1 Yıldızı yaklaşık 0,02 $'a alır,
+ * yani bir sohbet ≈ 4 $ (Telegram'ın bize ödediği ≈ 0,013 $/Yıldız).
+ */
 export const CONNECT_PACKAGES = [
-  { id: 'c1', connects: 1, stars: 400 },
-  { id: 'c3', connects: 3, stars: 1050 },
-  { id: 'c10', connects: 10, stars: 3000 },
+  { id: 'c1', connects: 1, stars: 200 },
+  { id: 'c3', connects: 3, stars: 525 },
+  { id: 'c10', connects: 10, stars: 1500 },
 ] as const;
+
+/** Kullanıcının 1 Yıldız için ödediği yaklaşık tutar (USD); yalnızca rehberde "≈ $" göstermek için. */
+export const STAR_USD = 0.02;
 
 export type ConnectPackageId = (typeof CONNECT_PACKAGES)[number]['id'];
 
@@ -66,10 +72,14 @@ export type ConnectPackageId = (typeof CONNECT_PACKAGES)[number]['id'];
  * Lansman kampanyası: açıkken bu paket herkese ücretsizdir (%100 indirim). Bitiş tarihi yoktur;
  * kapatmak için `active: false`. Stoklanmasın diye yalnızca bakiyesi 0 olan alabilir.
  */
-export const LAUNCH_OFFER = { active: true, packageId: 'c1' } as const satisfies { active: boolean; packageId: ConnectPackageId };
+export const LAUNCH_OFFER = { active: false, packageId: 'c1' } as const satisfies { active: boolean; packageId: ConnectPackageId };
 
-/** Tanışma indirimi: her kullanıcı bu paketi bir kez indirimli fiyatla alabilir (lansman kampanyası kapalıyken). */
-export const INTRO_OFFER = { packageId: 'c1', stars: 20 } as const satisfies { packageId: ConnectPackageId; stars: number };
+/** Tanışma indirimi: açıkken her kullanıcı bu paketi bir kez indirimli fiyatla alabilir (lansman kampanyası kapalıyken). */
+export const INTRO_OFFER = { active: false, packageId: 'c1', stars: 20 } as const satisfies {
+  active: boolean;
+  packageId: ConnectPackageId;
+  stars: number;
+};
 
 /**
  * Resmî Telegram kanalı. Kanala abone olan erkek kullanıcı bir kez `bonusConnects` jeton alır; abonelik bot

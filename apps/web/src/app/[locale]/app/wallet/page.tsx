@@ -6,6 +6,8 @@ import useSWR from 'swr';
 import type { ConnectPackageId, ConnectTxType } from '@hitaba/shared/client';
 import { ChannelBonusCard } from '@/components/ChannelBonusCard';
 import { GuideLink } from '@/components/guide/GuideLink';
+import { openExternal } from '@/components/SocialLinks';
+import { TELEGRAM_BOT_URL } from '@/content/site';
 import { Icon } from '@/components/icons';
 import { Button, Card, cx, IconButton, Notice, PageLoader, SectionTitle } from '@/components/ui';
 import { useRouter } from '@/i18n/navigation';
@@ -66,6 +68,9 @@ export default function WalletPage() {
           setTimeout(refresh, 2000);
           setTimeout(refresh, 6000);
         });
+      } else if (process.env.NODE_ENV === 'production') {
+        // Tarayıcıda Yıldız ödemesi açılamaz: Hitaba Telegram'da açılır, alım orada yapılır.
+        openExternal(TELEGRAM_BOT_URL);
       } else {
         // Geliştirme ortamı: ödeme simülasyonu (API'de DEV_PAYMENTS=true).
         await api('/connects/dev-credit', { method: 'POST', body: { packageId } });
