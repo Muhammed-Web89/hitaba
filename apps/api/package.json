@@ -17,6 +17,7 @@
     "create-admin": "tsx scripts/create-admin.ts",
     "create-review": "tsx scripts/create-review-account.ts",
     "reset-2fa": "tsx scripts/reset-2fa.ts",
+    "reset-free": "tsx scripts/reset-free-connects.ts",
     "loadtest": "tsx scripts/loadtest.ts",
     "ratelimit": "tsx scripts/ratelimit.ts",
     "db:status": "node scripts/prisma.mjs migrate status"
