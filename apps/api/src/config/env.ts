@@ -50,6 +50,9 @@ export const envSchema = z.object({
   // Azure Translator (ücretsiz F0 katmanı: ayda 2M karakter). Anahtar varsa çeviri Claude yerine Azure ile yapılır.
   AZURE_TRANSLATOR_KEY: z.string().optional().default(''),
   AZURE_TRANSLATOR_REGION: z.string().optional().default('westeurope'),
+  // Google Gemini (aistudio.google.com anahtarı). Anahtar varsa tüm çeviriler önce Gemini ile yapılır.
+  GEMINI_API_KEY: z.string().optional().default(''),
+  GEMINI_MODEL: z.string().optional().default('gemini-flash-lite-latest'),
 });
 
 const parsed = envSchema.safeParse(process.env);

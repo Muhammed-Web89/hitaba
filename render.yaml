@@ -78,7 +78,9 @@ services:
         sync: false
       - key: TELEGRAM_WEBHOOK_SECRET
         generateValue: true
-      # Çeviri: profil metinleri Claude (Opus 5.5), sohbet mesajları Azure. Biri boşsa diğeri ikisini de üstlenir.
+      # Çeviri: GEMINI_API_KEY varsa her şey Gemini ile; yoksa profil Claude, sohbet Azure.
+      - key: GEMINI_API_KEY
+        sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
       - key: AZURE_TRANSLATOR_KEY

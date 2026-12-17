@@ -66,6 +66,14 @@ export class TranslationService {
   async translate(text: string, target: Locale, kind: 'profile' | 'message'): Promise<string> {
     const source = text.trim();
     if (!source) return '';
+    if (env.GEMINI_API_KEY) {
+      try {
+        return await this.cached('gemini', source, target);
+      } catch (e) {
+        // Gemini geçici olarak çalışmazsa (kota, kesinti) varsa Claude/Azure'a düşülür.
+        if (!this.client && !env.AZURE_TRANSLATOR_KEY) throw e;
+      }
+    }
     const useClaude = kind === 'profile' ? Boolean(this.client) : !env.AZURE_TRANSLATOR_KEY;
     if (!useClaude) return this.cached('azure', source, target);
     try {
@@ -78,12 +86,54 @@ export class TranslationService {
   }
 
   /** Sağlayıcı anahtara dahil: sağlayıcı değişince önceki çeviriler (ör. Azure'un profil çevirileri) kullanılmaz. */
-  private async cached(provider: 'claude' | 'azure', source: string, target: Locale): Promise<string> {
+  private async cached(provider: 'gemini' | 'claude' | 'azure', source: string, target: Locale): Promise<string> {
     const key = createHash('sha256').update(`${provider}\n${target}\n${source}`).digest('hex');
     const hit = await this.prisma.translation.findUnique({ where: { key } });
     if (hit) return hit.text;
-    const out = provider === 'claude' ? await this.viaClaude(source, target) : await this.viaAzure(source, target);
+    const out =
+      provider === 'gemini'
+        ? await this.viaGemini(source, target)
+        : provider === 'claude'
+          ? await this.viaClaude(source, target)
+          : await this.viaAzure(source, target);
     await this.prisma.translation.upsert({ where: { key }, create: { key, text: out }, update: {} });
+    return out;
+  }
+
+  /** Google Gemini (generateContent REST). Ucuz ve hızlı; profil ve sohbet için aynı talimat kullanılır. */
+  private async viaGemini(source: string, target: Locale): Promise<string> {
+    let res: Response;
+    try {
+      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(env.GEMINI_MODEL)}:generateContent`, {
+        method: 'POST',
+        headers: { 'x-goog-api-key': env.GEMINI_API_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM }] },
+          contents: [{ role: 'user', parts: [{ text: `Target language: ${LANG_NAME[target]}\n\n<text>\n${source}\n</text>` }] }],
+          generationConfig: { temperature: 0.2, maxOutputTokens: 4000 },
+          // Evlilik/din konulu kişisel metinler yanlışlıkla engellenmesin; yalnızca açıkça zararlı içerik durur.
+          safetySettings: ['HARASSMENT', 'HATE_SPEECH', 'SEXUALLY_EXPLICIT', 'DANGEROUS_CONTENT'].map((c) => ({
+            category: `HARM_CATEGORY_${c}`,
+            threshold: 'BLOCK_ONLY_HIGH',
+          })),
+        }),
+        signal: AbortSignal.timeout(20_000),
+      });
+    } catch (e) {
+      this.log.warn(`gemini translate error: ${(e as Error).message}`);
+      throw new ServiceUnavailableException({ error: 'translation_failed' });
+    }
+    if (!res.ok) {
+      this.log.warn(`gemini translate failed: ${res.status} ${(await res.text().catch(() => '')).slice(0, 200)}`);
+      throw new ServiceUnavailableException({ error: 'translation_failed' });
+    }
+    const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
+    const out = (data.candidates?.[0]?.content?.parts ?? [])
+      .filter((p) => !p.thought)
+      .map((p) => p.text ?? '')
+      .join('')
+      .trim();
+    if (!out) throw new ServiceUnavailableException({ error: 'translation_failed' });
     return out;
   }
 
