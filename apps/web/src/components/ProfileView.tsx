@@ -1,15 +1,15 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
-import type { PublicProfile } from '@hitaba/shared/client';
-import { mediaUrl } from '@/lib/api';
+import type { PhotoRevealState, PublicProfile } from '@hitaba/shared/client';
+import { api, mediaUrl } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { INTEREST_ICONS, useCatalog } from '@/lib/catalog';
-import { useDisplayNames } from '@/lib/format';
+import { useDisplayNames, useErrorText } from '@/lib/format';
 import { Icon, type IconName } from './icons';
 import { AutoTranslatedText, useProfileTranslation } from './Translatable';
-import { Chip, cx, Modal } from './ui';
+import { Button, Chip, cx, Modal, Notice, Spinner } from './ui';
 
 /**
  * Profil görünümü. Fotoğraf çoğu zaman gizli olduğundan (kadın onaylamadan erkek göremez, erkekler
@@ -52,63 +52,82 @@ export function FemaleEmblem() {
 export function ProfileAvatar({ profile, size = 88, onOpen }: { profile: PublicProfile; size?: number; onOpen?: () => void }) {
   const t = useTranslations('profile');
   const female = profile.gender === 'FEMALE';
-  const photo = female ? undefined : profile.photoUrls[0];
-  const label = photo ? t('openPhoto') : profile.hasPhoto ? t(profile.gender === 'FEMALE' ? 'photoHiddenFemale' : 'photoHiddenMale') : t('noPhoto');
-  const inner = Math.round(size * 0.62);
+  // Sahibin izniyle herkese açık fotoğraf: avatar her zaman bulanık sürümü gösterir (net hali dokununca açılır).
+  const blurred = profile.photoReveal?.blurUrls[0];
+  const photo = blurred ?? (female ? undefined : profile.photoUrls[0]);
+  const label = blurred
+    ? t('revealPhoto')
+    : photo
+      ? t('openPhoto')
+      : profile.hasPhoto
+        ? t(profile.gender === 'FEMALE' ? 'photoHiddenFemale' : 'photoHiddenMale')
+        : t('noPhoto');
+  const clickable = Boolean(photo && onOpen);
+  const inner = Math.round(size * 0.66);
   return (
     <button
       type="button"
-      onClick={photo ? onOpen : undefined}
-      disabled={!photo}
+      onClick={clickable ? onOpen : undefined}
+      disabled={!clickable}
       aria-label={label}
       title={label}
-      className="relative shrink-0 disabled:cursor-default"
-      style={{ width: size, height: size }}
+      className="group relative shrink-0 disabled:cursor-default"
+      style={{ width: size, height: size + (clickable ? 14 : 0) }}
     >
-      <GirihRing />
-      <span
-        className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden rounded-full bg-brand-50"
-        style={{ width: inner, height: inner }}
-      >
-        {female ? (
-          <FemaleEmblem />
-        ) : photo ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            loading="lazy"
-            decoding="async"
-            src={mediaUrl(photo)}
-            alt=""
-            className="h-full w-full select-none object-cover"
-            draggable={false}
-            onContextMenu={(e) => e.preventDefault()}
-          />
-        ) : (
-          <span className="font-serif text-2xl font-semibold text-brand-600">{profile.displayName.slice(0, 1)}</span>
+      <span className="absolute inset-x-0 top-0 block" style={{ height: size }}>
+        <GirihRing />
+        <span
+          className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden rounded-full bg-brand-50"
+          style={{ width: inner, height: inner }}
+        >
+          {photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              loading="lazy"
+              decoding="async"
+              src={mediaUrl(photo)}
+              alt=""
+              className="h-full w-full select-none object-cover transition-transform group-hover:scale-105"
+              draggable={false}
+              onContextMenu={(e) => e.preventDefault()}
+            />
+          ) : female ? (
+            <FemaleEmblem />
+          ) : (
+            <span className="font-serif text-2xl font-semibold text-brand-600">{profile.displayName.slice(0, 1)}</span>
+          )}
+        </span>
+        {!clickable && (photo || profile.hasPhoto) && (
+          <span className="absolute bottom-0 end-0 flex h-7 w-7 items-center justify-center rounded-full border-2 border-surface bg-brand-500 text-brand-ink">
+            <Icon name={photo ? 'camera' : 'lock'} size={14} />
+          </span>
         )}
       </span>
-      {(photo || profile.hasPhoto) && (
-        <span className="absolute bottom-0 end-0 flex h-7 w-7 items-center justify-center rounded-full border-2 border-surface bg-brand-500 text-brand-ink">
-          <Icon name={photo ? 'camera' : 'lock'} size={14} />
+      {clickable && (
+        // Dokunulacağı belli olsun: halkanın altında belirgin "Ko'rish" düğmesi.
+        <span className="absolute inset-x-0 bottom-0 flex justify-center">
+          <span className="inline-flex items-center gap-1 rounded-full border-2 border-surface bg-brand-500 px-2.5 py-1 text-xs font-bold text-brand-ink shadow-[0_4px_14px_-4px_var(--brand-500)] group-hover:bg-brand-600">
+            <Icon name="eye" size={13} />
+            {t('viewPhotoShort')}
+          </span>
         </span>
       )}
     </button>
   );
 }
 
-/** Büyük fotoğraf görünümü (yalnızca erişim izni olan fotoğraflar; kadın fotoğrafları filigranlı gelir). */
-export function PhotoFrame({ profile, className }: { profile: PublicProfile; className?: string }) {
+/** Büyük fotoğraf görünümü (kadın fotoğrafları filigranlı gelir). */
+export function PhotoFrame({ urls, alt, className }: { urls: string[]; alt: string; className?: string }) {
   const [i, setI] = useState(0);
-  const urls = profile.photoUrls;
   if (!urls.length) return null;
   return (
     <div className={cx('relative overflow-hidden rounded-card bg-surface-alt', className)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-            loading="lazy"
-            decoding="async"
+        loading="lazy"
+        decoding="async"
         src={mediaUrl(urls[i % urls.length])}
-        alt={profile.displayName}
+        alt={alt}
         className="h-full w-full select-none object-cover"
         draggable={false}
         onContextMenu={(e) => e.preventDefault()}
@@ -126,6 +145,94 @@ export function PhotoFrame({ profile, className }: { profile: PublicProfile; cla
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * Herkese açık (bulanık) fotoğraf: ilk dokunuşta birkaç dakika net açılır, süre bitince yeniden bulanıklaşır.
+ * Tekrar görmek için sahibinden izin istenir. Kendi profil önizlemesinde yalnızca bulanık hali gösterilir.
+ */
+function PhotoRevealView({
+  profile,
+  preview,
+  state,
+  setState,
+}: {
+  profile: PublicProfile;
+  preview: boolean;
+  state: PhotoRevealState | null;
+  setState: (s: PhotoRevealState | null) => void;
+}) {
+  const t = useTranslations('photoReveal');
+  const errorText = useErrorText();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  const until = state?.openUntil ? Date.parse(state.openUntil) : 0;
+  const isOpen = until > now;
+
+  useEffect(() => {
+    if (!until) return;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [until]);
+
+  // Süre dolunca yeniden bulanık: tekrar görmek izin ister.
+  useEffect(() => {
+    if (state?.openUntil && !isOpen) setState({ ...state, openUntil: null, clearUrls: [], canOpen: false });
+  }, [isOpen, state, setState]);
+
+  async function call(path: 'open' | 'request') {
+    setBusy(true);
+    setError(null);
+    try {
+      setState(await api<PhotoRevealState>(`/profiles/${profile.userId}/photo/${path}`, { method: 'POST' }));
+      setNow(Date.now());
+    } catch (e) {
+      // Hak kullanılmış (ör. başka cihazda açıldı): istek düğmesi gösterilir.
+      if (path === 'open' && state) setState({ ...state, canOpen: false });
+      else setError(errorText(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // İlk dokunuş (ya da sahibin verdiği izin) doğrudan açar.
+  useEffect(() => {
+    if (!preview && state?.canOpen && !isOpen) void call('open');
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- yalnızca açılışta
+  }, []);
+
+  if (!state) return null;
+  const left = Math.max(0, Math.ceil((until - now) / 1000));
+  return (
+    <div className="space-y-3">
+      <PhotoFrame urls={isOpen ? state.clearUrls : state.blurUrls} alt={profile.displayName} className="aspect-[3/4] w-full" />
+      {preview ? (
+        <Notice icon="eye">{t('previewNote')}</Notice>
+      ) : isOpen ? (
+        <p className="flex items-center justify-center gap-1.5 text-sm font-semibold text-ink-2">
+          <Icon name="clock" size={15} className="text-brand-500" />
+          {t('closesIn', { time: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` })}
+        </p>
+      ) : busy && state.canOpen ? (
+        <div className="flex justify-center">
+          <Spinner />
+        </div>
+      ) : state.requested ? (
+        <Notice icon="clock">{t('requested')}</Notice>
+      ) : state.retryAfter ? (
+        <Notice icon="lock">{t('declined')}</Notice>
+      ) : (
+        <div className="space-y-2 text-center">
+          <p className="text-sm text-ink-2">{t('askHint')}</p>
+          <Button icon="send" loading={busy} onClick={() => call('request')} className="w-full">
+            {t('ask')}
+          </Button>
+        </div>
+      )}
+      {error && <Notice tone="danger">{error}</Notice>}
     </div>
   );
 }
@@ -163,6 +270,9 @@ export function ProfileCard({ profile, actions }: { profile: PublicProfile; acti
   const te = useTranslations('enums');
   const names = useDisplayNames();
   const [photoOpen, setPhotoOpen] = useState(false);
+  // Bulanık fotoğrafın durumu pencere kapanınca da korunur; profil tazelenince sunucudakiyle değişir.
+  const [reveal, setReveal] = useState<PhotoRevealState | null>(profile.photoReveal ?? null);
+  useEffect(() => setReveal(profile.photoReveal ?? null), [profile.photoReveal]);
   const { me } = useAuth();
   // Otomatik çeviri: başkasının profilinde ve sunucuda açıksa (kendi önizlemende ve yöneticide yok).
   const tr = useProfileTranslation(profile.userId, Boolean(me?.translation && me.role === 'USER' && me.id !== profile.userId));
@@ -205,7 +315,7 @@ export function ProfileCard({ profile, actions }: { profile: PublicProfile; acti
               </p>
             )}
           </div>
-          <ProfileAvatar profile={profile} onOpen={() => setPhotoOpen(true)} />
+          <ProfileAvatar profile={profile} size={108} onOpen={() => setPhotoOpen(true)} />
         </div>
         <div className="mt-3 flex items-end gap-2">
           <div className="flex flex-1 flex-wrap gap-1.5">
@@ -305,7 +415,12 @@ export function ProfileCard({ profile, actions }: { profile: PublicProfile; acti
       </SectionCard>
 
       <Modal open={photoOpen} onClose={() => setPhotoOpen(false)} title={profile.displayName}>
-        <PhotoFrame profile={profile} className="aspect-[3/4] w-full" />
+        {photoOpen &&
+          (profile.photoReveal ? (
+            <PhotoRevealView profile={profile} preview={me?.id === profile.userId} state={reveal} setState={setReveal} />
+          ) : (
+            <PhotoFrame urls={profile.photoUrls} alt={profile.displayName} className="aspect-[3/4] w-full" />
+          ))}
       </Modal>
     </div>
   );

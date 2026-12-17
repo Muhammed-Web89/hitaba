@@ -20,6 +20,9 @@ export type NotificationType =
   | 'photo_view_requested'
   | 'photo_view_granted'
   | 'photo_view_declined'
+  | 'photo_reveal_requested'
+  | 'photo_reveal_granted'
+  | 'photo_reveal_declined'
   | 'chat_requested'
   | 'chat_opened'
   | 'chat_message'
@@ -40,6 +43,9 @@ export type NotificationType =
 /** Telegram'a gönderilen kısa metinler. Uygulama içi metinler web tarafında çevrilir. */
 const TG_TEXT: Record<string, Partial<Record<NotificationType, string>>> = {
   uz: {
+    photo_reveal_requested: 'Kimdir suratingizni yana bir bor ochiq koʻrish uchun ruxsat soʻramoqda.',
+    photo_reveal_granted: 'Suratni yana bir bor koʻrishga ruxsat berildi.',
+    photo_reveal_declined: 'Suratni qayta koʻrish soʻrovi rad etildi.',
     profile_approved: 'Profilingiz tasdiqlandi. Endi anketlarni ko‘rishingiz mumkin.',
     profile_rejected: 'Profilingiz moderatsiyadan o‘tmadi. Iltimos, ilovada tafsilotlarni ko‘ring.',
     new_like: 'Kimdir sizga qiziqish bildirdi. Kimligini «Qiziqish» boʻlimida koʻring.',
@@ -65,6 +71,9 @@ const TG_TEXT: Record<string, Partial<Record<NotificationType, string>>> = {
     moderator_note: 'Moderatordan xabar:',
   },
   ru: {
+    photo_reveal_requested: 'Вас просят разрешить ещё раз посмотреть ваше фото без размытия.',
+    photo_reveal_granted: 'Вам разрешили ещё раз посмотреть фото.',
+    photo_reveal_declined: 'Запрос на повторный просмотр фото отклонён.',
     profile_approved: 'Ваш профиль одобрен. Теперь вы можете смотреть анкеты.',
     profile_rejected: 'Профиль не прошёл модерацию. Подробности — в приложении.',
     new_like: 'Вы кому-то понравились. Посмотрите в разделе «Интерес».',
@@ -90,6 +99,9 @@ const TG_TEXT: Record<string, Partial<Record<NotificationType, string>>> = {
     moderator_note: 'Сообщение модератора:',
   },
   tr: {
+    photo_reveal_requested: 'Biri fotoğrafınızı bir kez daha net görmek için izin istiyor.',
+    photo_reveal_granted: 'Fotoğrafı bir kez daha görmenize izin verildi.',
+    photo_reveal_declined: 'Fotoğrafı tekrar görme isteğiniz reddedildi.',
     profile_approved: 'Profiliniz onaylandı. Artık profilleri görebilirsiniz.',
     profile_rejected: 'Profiliniz moderasyondan geçmedi. Ayrıntılar uygulamada.',
     new_like: 'Biri sizi beğendi. Kim olduğunu “İlgi” bölümünde görün.',
@@ -115,6 +127,9 @@ const TG_TEXT: Record<string, Partial<Record<NotificationType, string>>> = {
     moderator_note: 'Moderatörden mesaj:',
   },
   en: {
+    photo_reveal_requested: 'Someone is asking to see your photo unblurred once more.',
+    photo_reveal_granted: 'You may see the photo once more.',
+    photo_reveal_declined: 'Your request to see the photo again was declined.',
     profile_approved: 'Your profile is approved. You can now browse profiles.',
     profile_rejected: 'Your profile did not pass moderation. See details in the app.',
     new_like: 'Someone liked you. See who in the “Interest” tab.',
@@ -140,6 +155,9 @@ const TG_TEXT: Record<string, Partial<Record<NotificationType, string>>> = {
     moderator_note: 'Message from the moderator:',
   },
   ar: {
+    photo_reveal_requested: 'شخص يطلب الإذن برؤية صورتك بوضوح مرة أخرى.',
+    photo_reveal_granted: 'سُمح لك برؤية الصورة مرة أخرى.',
+    photo_reveal_declined: 'رُفض طلبك لرؤية الصورة مرة أخرى.',
     profile_approved: 'تمت الموافقة على ملفك. يمكنك الآن تصفح الملفات.',
     profile_rejected: 'لم يجتز ملفك المراجعة. التفاصيل في التطبيق.',
     new_like: 'أُعجب بك أحدهم. اطّلع عليه في قسم «الاهتمام».',

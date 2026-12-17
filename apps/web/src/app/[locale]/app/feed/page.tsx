@@ -74,7 +74,7 @@ function Feed() {
       const next = res.profile ? (res as FeedCard) : null;
       setCard(next);
       setFavorited(Boolean(next?.profile.favorited));
-      if (!at) writeFeedCard(scope, next && { ...next, profile: { ...next.profile, photoUrls: [] } });
+      if (!at) writeFeedCard(scope, next && { ...next, profile: { ...next.profile, photoUrls: [], photoReveal: null } });
       if (!cached || cached.profile.userId !== next?.profile.userId) scrollToTop();
     },
     [scope],

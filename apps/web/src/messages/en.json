@@ -217,7 +217,13 @@
       "PENDING": "Under review",
       "APPROVED": "Approved",
       "REJECTED": "Rejected"
-    }
+    },
+    "publicQuestion": "Show my photos to everyone (blurred)?",
+    "publicExplain": "When on: your photo appears blurred on your profile. Whoever taps it sees it clearly once for {min} minutes, then it blurs again. To see it again they must ask your permission. This choice applies to photos you upload from now on.",
+    "publicOn": "Visible to all",
+    "publicOff": "Hidden",
+    "publicOnHint": "Shown blurred on your profile. Tap to hide.",
+    "publicOffHint": "Hidden from everyone. Tap to show it blurred to all."
   },
   "wali": {
     "title": "Wali and witnesses",
@@ -351,7 +357,9 @@
     "family": "Family",
     "polygamyYes": "Open to being a second wife",
     "previousNikahs": "{n, plural, one {# previous nikah} other {# previous nikahs}}",
-    "interests": "Interests"
+    "interests": "Interests",
+    "revealPhoto": "View photo (blurred; tap to open for a few minutes)",
+    "viewPhotoShort": "View"
   },
   "likes": {
     "tabs": {
@@ -717,8 +725,13 @@
       "report_reply": "A moderator replied to your report:",
       "chat_warning": "Moderator warning: asking for or sharing a phone number, Telegram or other contacts in chat is not allowed — your message was not delivered. Contact happens only through “Mahram contact”, with the family involved. If it happens again, your account will be blocked.",
       "moderator_note": "Message from the moderator:",
-      "feedback_reply": "The Hitaba team replied to your feedback:"
-    }
+      "feedback_reply": "The Hitaba team replied to your feedback:",
+      "photo_reveal_requested": "Someone is asking to see your photo unblurred once more. Check their profile and decide.",
+      "photo_reveal_granted": "You may see the photo once more. Open the profile and tap the photo.",
+      "photo_reveal_declined": "Your request to see the photo again was declined."
+    },
+    "revealAllow": "Allow",
+    "revealDeny": "Decline"
   },
   "portal": {
     "title": "{name}'s conversation",
@@ -1356,5 +1369,13 @@
     "instagram": "Instagram",
     "youtube": "YouTube",
     "tiktok": "TikTok"
+  },
+  "photoReveal": {
+    "previewNote": "Others see your photo blurred like this. Whoever taps it sees it clearly once for a few minutes; to see it again they must ask your permission.",
+    "closesIn": "The photo blurs again in {time}",
+    "requested": "Request sent. You will be notified if it is allowed.",
+    "declined": "Your request was declined. You can ask again later.",
+    "askHint": "You have seen this photo once. To see it again, ask its owner for permission.",
+    "ask": "Ask permission to see it again"
   }
 }

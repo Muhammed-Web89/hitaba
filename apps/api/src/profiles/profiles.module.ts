@@ -53,6 +53,17 @@ export class ProfilesController {
   publicProfile(@CurrentUser() user: User, @Param('userId') userId: string) {
     return this.profiles.publicProfile(user, userId);
   }
+
+  /** Bulanık fotoğrafı birkaç dakika net aç (ilki serbest, sonrakiler sahibinin izniyle). */
+  @Post('profiles/:userId/photo/open')
+  openPhoto(@CurrentUser() user: User, @Param('userId') userId: string) {
+    return this.profiles.openPhoto(user, userId);
+  }
+
+  @Post('profiles/:userId/photo/request')
+  requestPhoto(@CurrentUser() user: User, @Param('userId') userId: string) {
+    return this.profiles.requestPhoto(user, userId);
+  }
 }
 
 @Module({

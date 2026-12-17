@@ -217,7 +217,13 @@
       "PENDING": "Tekshirilmoqda",
       "APPROVED": "Tasdiqlangan",
       "REJECTED": "Rad etilgan"
-    }
+    },
+    "publicQuestion": "Suratlarim hammaga (xira holda) koʻrinsinmi?",
+    "publicExplain": "Yoqilgan boʻlsa: profilingizda surat xira koʻrinadi. Bosgan kishi uni bir marta {min} daqiqa ochiq koʻradi, keyin yana xiralashadi. Qayta koʻrish uchun sizdan ruxsat soʻraydi. Bu tanlov bundan keyin yuklanadigan suratlarga tegishli.",
+    "publicOn": "Hammaga ochiq",
+    "publicOff": "Yopiq",
+    "publicOnHint": "Profilda xira koʻrinadi. Yopish uchun bosing.",
+    "publicOffHint": "Hech kimga koʻrinmaydi. Hammaga xira koʻrsatish uchun bosing."
   },
   "wali": {
     "title": "Valiy va guvohlar",
@@ -351,7 +357,9 @@
     "family": "Oila",
     "polygamyYes": "Ikkinchi xotin boʻlishga rozi",
     "previousNikahs": "{n} ta avvalgi nikoh",
-    "interests": "Qiziqishlar"
+    "interests": "Qiziqishlar",
+    "revealPhoto": "Suratni koʻrish (xira; bosilsa bir necha daqiqa ochiladi)",
+    "viewPhotoShort": "Koʻrish"
   },
   "likes": {
     "tabs": {
@@ -717,8 +725,13 @@
       "report_reply": "Shikoyatingizga moderator javob berdi:",
       "chat_warning": "Moderator ogohlantirishi: suhbatda telefon raqami, Telegram yoki boshqa aloqa maʼlumotini soʻrash va ulashish mumkin emas — xabaringiz yetkazilmadi. Aloqa faqat «Mahram maʼlumotlari» orqali, oila ishtirokida boʻladi. Takrorlansa, hisobingiz bloklanadi.",
       "moderator_note": "Moderatordan xabar:",
-      "feedback_reply": "Fikr-mulohazangizga Hitaba jamoasi javob berdi:"
-    }
+      "feedback_reply": "Fikr-mulohazangizga Hitaba jamoasi javob berdi:",
+      "photo_reveal_requested": "Kimdir suratingizni yana bir bor ochiq koʻrish uchun ruxsat soʻramoqda. Profilini koʻrib, qaror qiling.",
+      "photo_reveal_granted": "Suratni yana bir bor koʻrishga ruxsat berildi. Profilini ochib, suratga bosing.",
+      "photo_reveal_declined": "Suratni qayta koʻrish soʻrovingiz rad etildi."
+    },
+    "revealAllow": "Ruxsat berish",
+    "revealDeny": "Rad etish"
   },
   "portal": {
     "title": "{name} suhbati",
@@ -1356,5 +1369,13 @@
     "instagram": "Instagram",
     "youtube": "YouTube",
     "tiktok": "TikTok"
+  },
+  "photoReveal": {
+    "previewNote": "Boshqalar suratingizni shunday xira koʻradi. Bosgan kishi bir marta bir necha daqiqa ochiq koʻradi; qayta koʻrish uchun sizdan ruxsat soʻraydi.",
+    "closesIn": "{time} dan keyin surat yana xiralashadi",
+    "requested": "Ruxsat soʻrovi yuborildi. Ruxsat berilsa, xabar olasiz.",
+    "declined": "Soʻrovingiz rad etildi. Keyinroq yana soʻrashingiz mumkin.",
+    "askHint": "Suratni bir marta koʻrdingiz. Yana koʻrish uchun egasidan ruxsat soʻrang.",
+    "ask": "Yana koʻrish uchun ruxsat soʻrash"
   }
 }

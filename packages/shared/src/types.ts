@@ -74,7 +74,27 @@ export interface OwnPhoto {
   kind: 'MAIN' | 'EXTRA';
   status: ModerationStatus;
   rejectionReason: string | null;
+  /** Profilde herkese bulanık gösterilsin mi (sahibin izni). */
+  isPublic: boolean;
   url: string;
+}
+
+/**
+ * Sahibinin izniyle herkese açık fotoğraflar: her zaman bulanık gelir; dokununca bir kez
+ * birkaç dakika net açılır, tekrar görmek sahibinin iznini ister.
+ */
+export interface PhotoRevealState {
+  /** Bulanık sürümlerin adresleri. */
+  blurUrls: string[];
+  /** Net sürümler: yalnızca açık görüntüleme süresince dolu. */
+  clearUrls: string[];
+  openUntil: string | null;
+  /** Şimdi net açabilir (ilk açılış ya da sahibin verdiği izin). */
+  canOpen: boolean;
+  /** İzin istendi, sahibinin kararı bekleniyor. */
+  requested: boolean;
+  /** Sahibi reddetti; bu ana kadar yeni istek gönderilemez. */
+  retryAfter: string | null;
 }
 
 /** Başka bir kullanıcının profili — kimlik bilgisi içermez, yaş yerine yaş aralığı. */
@@ -105,6 +125,8 @@ export interface PublicProfile {
   /** Görüntüleyenin erişimi olan fotoğrafların URL'leri (yoksa boş). */
   photoUrls: string[];
   hasPhoto: boolean;
+  /** Herkese açık bulanık fotoğraflar (yoksa null). */
+  photoReveal: PhotoRevealState | null;
   busy: boolean;
   /** Görüntüleyen bu profili kaydetmiş mi (yıldız). */
   favorited?: boolean;

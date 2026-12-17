@@ -213,6 +213,8 @@ model User {
   reportsAgainst  Report[]          @relation("reported")
   feedbacks       Feedback[]
   photoViews      PhotoView[]
+  revealsAsViewer PhotoReveal[]     @relation("revealViewer")
+  revealsAsOwner  PhotoReveal[]     @relation("revealOwner")
   consents        Consent[]
   emailTokens     EmailToken[]
   staffSessions   StaffSession[]
@@ -278,6 +280,9 @@ model Photo {
   status          ModerationStatus @default(PENDING)
   rejectionReason String?
   moderatedAt     DateTime?
+  /// Sahibin izniyle profilde herkese bulanık gösterilir; dokunan bir kez birkaç dakika net görür.
+  /// Bu alan eklenmeden önce yüklenen fotoğraflar kapalı kalır (varsayılan false).
+  isPublic        Boolean          @default(false)
   createdAt       DateTime         @default(now())
   views           PhotoView[]
 
@@ -294,6 +299,27 @@ model PhotoView {
   viewedAt DateTime @default(now())
 
   @@index([photoId, viewedAt])
+}
+
+/// Herkese açık (bulanık) fotoğrafı net görme: ilk açılış serbest, sonrakiler sahibinin iznini ister.
+model PhotoReveal {
+  viewerId    String
+  viewer      User      @relation("revealViewer", fields: [viewerId], references: [id], onDelete: Cascade)
+  ownerId     String
+  owner       User      @relation("revealOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  /// Kaç kez net açıldı.
+  opens       Int       @default(0)
+  /// Sahibin onayladığı, henüz kullanılmamış açılış hakkı.
+  granted     Int       @default(0)
+  /// Açık görüntülemenin bitiş anı.
+  openUntil   DateTime?
+  /// İzin isteği gönderildi, sahibinin kararı bekleniyor.
+  requestedAt DateTime?
+  declinedAt  DateTime?
+  updatedAt   DateTime  @updatedAt
+
+  @@id([viewerId, ownerId])
+  @@index([ownerId])
 }
 
 // ── Eşleşme ─────────────────────────────────────────────────────────────

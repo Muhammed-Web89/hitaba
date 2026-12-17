@@ -258,6 +258,11 @@ export class ProfilesService implements OnModuleInit {
 
   /** Başka bir kullanıcının profili; yalnızca karşı cinsten, onaylı kullanıcılar arasında. */
   async publicProfile(viewer: User, userId: string): Promise<PublicProfile> {
+    return this.toPublic(viewer, await this.visibleTarget(viewer, userId));
+  }
+
+  /** Görüntüleyenin görebildiği (onaylı, karşı cinsten, engelsiz) kullanıcı; değilse 404. */
+  private async visibleTarget(viewer: User, userId: string): Promise<UserWithProfile> {
     const target = await this.prisma.user.findFirst({
       where: { id: userId, blocksGiven: { none: { toId: viewer.id } }, blocksReceived: { none: { fromId: viewer.id } } },
       include: { profile: true },
@@ -265,7 +270,19 @@ export class ProfilesService implements OnModuleInit {
     if (!target || target.status !== 'APPROVED' || target.gender === viewer.gender || target.role !== 'USER') {
       throw new NotFoundException();
     }
-    return this.toPublic(viewer, target);
+    return target;
+  }
+
+  async openPhoto(viewer: User, userId: string) {
+    if (viewer.role !== 'USER') throw new NotFoundException();
+    await this.visibleTarget(viewer, userId);
+    return this.photos.openReveal(viewer, userId);
+  }
+
+  async requestPhoto(viewer: User, userId: string) {
+    if (viewer.role !== 'USER') throw new NotFoundException();
+    await this.visibleTarget(viewer, userId);
+    return this.photos.requestReveal(viewer, userId);
   }
 
   /**
@@ -279,14 +296,21 @@ export class ProfilesService implements OnModuleInit {
     const stranger = { id: 'preview', role: 'USER' as const, gender: user.gender === 'MALE' ? ('FEMALE' as const) : ('MALE' as const) };
     const profile = await this.toPublic(stranger, target);
     const photosVisible = profile.photoUrls.length > 0;
-    return { profile: { ...profile, photoUrls: photosVisible ? await this.photos.urlsFor(user, user.id) : [] }, photosVisible };
+    return {
+      profile: {
+        ...profile,
+        photoUrls: photosVisible ? await this.photos.urlsFor(user, user.id) : [],
+        photoReveal: await this.photos.revealState(stranger, user.id, user.id),
+      },
+      photosVisible,
+    };
   }
 
   async toPublic(viewer: Pick<User, 'id' | 'role' | 'gender'>, target: UserWithProfile): Promise<PublicProfile> {
     const p = target.profile!;
     const age = p.birthDate ? ageFromBirthDate(p.birthDate) : RULES.minAge;
     const isFemale = target.gender === 'FEMALE';
-    const [photoUrls, photoCount, busy, witnessCount, wali, favorite] = await Promise.all([
+    const [photoUrls, photoCount, busy, witnessCount, wali, favorite, photoReveal] = await Promise.all([
       // Kadının fotoğraf adresi erkeğe profil verisiyle hiç gitmez; yalnızca tek seferlik açılışta verilir.
       isFemale && viewer.role === 'USER' && viewer.gender === 'MALE' ? Promise.resolve([]) : this.photos.urlsFor(viewer, target.id),
       this.prisma.photo.count({ where: { userId: target.id, status: 'APPROVED' } }),
@@ -294,6 +318,7 @@ export class ProfilesService implements OnModuleInit {
       isFemale ? this.prisma.witness.count({ where: { femaleId: target.id } }) : Promise.resolve(0),
       isFemale ? this.prisma.waliLink.findUnique({ where: { femaleId: target.id }, select: { id: true } }) : null,
       viewer.role === 'USER' ? this.prisma.favorite.findUnique({ where: { userId_targetId: { userId: viewer.id, targetId: target.id } }, select: { userId: true } }) : null,
+      viewer.role === 'USER' && viewer.gender !== target.gender && viewer.id !== 'preview' ? this.photos.revealState(viewer, target.id) : null,
     ]);
     return {
       userId: target.id,
@@ -319,6 +344,7 @@ export class ProfilesService implements OnModuleInit {
       interests: p.interests,
       photoUrls,
       hasPhoto: photoCount > 0,
+      photoReveal,
       busy,
       favorited: Boolean(favorite),
       witnessCount,

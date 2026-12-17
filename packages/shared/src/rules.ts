@@ -21,6 +21,10 @@ export const RULES = {
    * Bu süre yalnızca yükleme içindir (uygulama kapatma gibi "kapat" gelmeyen durumlar için üst sınır).
    */
   photoViewLoadSeconds: 60,
+  /** Herkese açık (bulanık) fotoğraf dokununca bu kadar dakika net görünür, sonra yeniden bulanıklaşır. */
+  photoRevealMinutes: 3,
+  /** Sahibi tekrar görme isteğini reddederse yeni istek için bekleme süresi. */
+  photoRevealRequestCooldownHours: 24,
 
   /** Günlük beğeni hakkı; geri alınan beğeni o günün hakkını geri vermez. */
   maleDailyFreeLikes: 15,

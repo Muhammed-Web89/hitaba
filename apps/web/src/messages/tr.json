@@ -217,7 +217,13 @@
       "PENDING": "İnceleniyor",
       "APPROVED": "Onaylandı",
       "REJECTED": "Reddedildi"
-    }
+    },
+    "publicQuestion": "Fotoğraflarım herkese (bulanık olarak) gösterilsin mi?",
+    "publicExplain": "Açıksa: profilinizde fotoğraf bulanık görünür. Dokunan kişi bir kez {min} dakika net görür, sonra yeniden bulanıklaşır. Tekrar görmek için sizden izin ister. Bu seçim bundan sonra yükleyeceğiniz fotoğraflar için geçerlidir.",
+    "publicOn": "Herkese açık",
+    "publicOff": "Kapalı",
+    "publicOnHint": "Profilde bulanık görünür. Kapatmak için dokunun.",
+    "publicOffHint": "Kimseye görünmez. Herkese bulanık göstermek için dokunun."
   },
   "wali": {
     "title": "Veli ve şahitler",
@@ -351,7 +357,9 @@
     "family": "Aile",
     "polygamyYes": "İkinci eş olmaya razı",
     "previousNikahs": "{n} önceki nikah",
-    "interests": "İlgi alanları"
+    "interests": "İlgi alanları",
+    "revealPhoto": "Fotoğrafı gör (bulanık; dokununca birkaç dakika açılır)",
+    "viewPhotoShort": "Gör"
   },
   "likes": {
     "tabs": {
@@ -717,8 +725,13 @@
       "report_reply": "Şikâyetinize moderatör yanıt verdi:",
       "chat_warning": "Moderatör uyarısı: Sohbette telefon, Telegram veya başka iletişim bilgisi istemek ve paylaşmak yasaktır — mesajınız iletilmedi. İletişim yalnızca «Mahrem yakın bilgisi» ile, aile aracılığıyla olur. Tekrarlanırsa hesabınız engellenir.",
       "moderator_note": "Moderatörden mesaj:",
-      "feedback_reply": "Hitaba ekibi geri bildiriminize yanıt verdi:"
-    }
+      "feedback_reply": "Hitaba ekibi geri bildiriminize yanıt verdi:",
+      "photo_reveal_requested": "Biri fotoğrafınızı bir kez daha net görmek için izin istiyor. Profiline bakıp karar verin.",
+      "photo_reveal_granted": "Fotoğrafı bir kez daha görmenize izin verildi. Profili açıp fotoğrafa dokunun.",
+      "photo_reveal_declined": "Fotoğrafı tekrar görme isteğiniz reddedildi."
+    },
+    "revealAllow": "İzin ver",
+    "revealDeny": "Reddet"
   },
   "portal": {
     "title": "{name} — sohbet",
@@ -1356,5 +1369,13 @@
     "instagram": "Instagram",
     "youtube": "YouTube",
     "tiktok": "TikTok"
+  },
+  "photoReveal": {
+    "previewNote": "Başkaları fotoğrafınızı böyle bulanık görür. Dokunan kişi bir kez birkaç dakika net görür; tekrar görmek için sizden izin ister.",
+    "closesIn": "Fotoğraf {time} sonra yeniden bulanıklaşacak",
+    "requested": "İzin isteği gönderildi. İzin verilirse bildirim alacaksınız.",
+    "declined": "İsteğiniz reddedildi. Daha sonra tekrar isteyebilirsiniz.",
+    "askHint": "Bu fotoğrafı bir kez gördünüz. Tekrar görmek için sahibinden izin isteyin.",
+    "ask": "Tekrar görmek için izin iste"
   }
 }
