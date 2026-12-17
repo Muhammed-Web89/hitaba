@@ -5,7 +5,13 @@ hitaba.me {
 
 www.hitaba.me {
 	encode zstd gzip
-	reverse_proxy web:3000
+	# API aynı adresin /api yolundan (websocket dahil); yol öneki API'ye gitmeden atılır.
+	handle_path /api/* {
+		reverse_proxy api:4000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
 }
 
 # --- Diğer siteler (/opt/sites altında; Vercel'den taşındı) ---

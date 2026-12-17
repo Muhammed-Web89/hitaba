@@ -4,8 +4,21 @@ services:
     build:
       context: ../..
       dockerfile: apps/web/Dockerfile
+      args:
+        # Tarayıcı API'ye aynı adresin /api yolundan ulaşır (Caddy api servisine yönlendirir).
+        NEXT_PUBLIC_API_URL: /api
+        API_INTERNAL_URL: http://api:4000
     restart: unless-stopped
     expose: ["3000"]
+
+  # Hitaba API (NestJS). Gizli ayarlar depoda değil, sunucuda: /opt/hitaba-secrets/api.env
+  api:
+    build:
+      context: ../..
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    env_file: /opt/hitaba-secrets/api.env
+    expose: ["4000"]
 
   # Amanah Partners (Next.js) — kod /opt/sites/Amanah-Partners altında
   amanah:
@@ -24,7 +37,7 @@ services:
       - caddy_data:/data
       - caddy_config:/config
       - /opt/sites:/srv/sites:ro
-    depends_on: [web, amanah]
+    depends_on: [web, api, amanah]
 
 volumes:
   caddy_data:

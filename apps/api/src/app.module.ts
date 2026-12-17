@@ -34,7 +34,9 @@ class HealthController {
 @Module({
   imports: [
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
-    ScheduleModule.forRoot(),
+    // Zamanlanmış işler (sessizlik hatırlatmaları, dürtmeler) tek kopyada çalışır: asıl API Hetzner'de.
+    // Render'daki eski kopya yalnızca eski botun yönlendirmesi için açık kalır (Render RENDER=true verir).
+    ...(process.env.RENDER === 'true' ? [] : [ScheduleModule.forRoot()]),
     PrismaModule,
     RealtimeModule,
     TelegramModule,
