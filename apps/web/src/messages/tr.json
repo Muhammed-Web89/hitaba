@@ -1151,14 +1151,13 @@
   },
   "legal": {
     "version": "Sürüm {version}",
-    "draftNotice": "Taslak — yayından önce bir hukukçu tarafından (KVKK/GDPR ve yerel mevzuat) incelenmelidir.",
     "privacy": {
       "title": "Gizlilik Politikası",
       "intro": "Hitaba, nikah niyetindeki kişiler için bir tanışma platformudur. Bu amaç gereği kişisel ve bazı özel nitelikli verileri işleriz. Bu politika neyi, neden topladığımızı, kimin görebildiğini ve haklarınızı açıklar.",
       "sections": {
         "controller": {
           "title": "Veri sorumlusu",
-          "body": "[Şirket unvanı], [adres]. Gizlilik konularında iletişim: privacy@[alan adı]."
+          "body": "Verilerinizden Hitaba (www.hitaba.me) sorumludur. Hitaba'yı, Google Play sayfasında adı yazan geliştiricisi işletir. Gizlilikle ilgili her soru, talep ve şikâyet için support@hitaba.me adresine yazın. 30 gün içinde cevap veririz."
         },
         "data": {
           "title": "Topladığımız veriler",
@@ -1174,11 +1173,11 @@
         },
         "visibility": {
           "title": "Kim neyi görür",
-          "body": "Diğer üyeler profilinizi soyadınız, tam yaşınız ve iletişim bilgileriniz olmadan görür. Kadının fotoğrafı erkeğe yalnızca kadının izniyle, her izinde bir kez ve filigranlı gösterilir. Fotoğrafları yalnızca aynı cinsiyetten moderatörler inceler. Her sohbet moderatörlere açıktır; kadının velisi, kadının kontrol ettiği özel bir bağlantıyla son sohbetini okuyabilir."
+          "body": "Diğer üyeler profilinizi soyadınız, tam yaşınız ve iletişim bilgileriniz olmadan görür. Fotoğraflar yalnızca izninizle ve bulanık gösterilir; bir üye fotoğrafı 3 dakikalığına açabilir, sonraki görüntülemeler sizin iznize bağlıdır. Fotoğrafları yalnızca aynı cinsiyetten moderatörler inceler. Her sohbeti moderatörler görebilir; kadının velisi, kadının kontrol ettiği özel bir bağlantıyla son sohbetini okuyabilir."
         },
         "processors": {
           "title": "Hizmet sağlayıcılar",
-          "body": "Barındırma, veritabanı, özel dosya depolama, e-posta gönderimi ve (kullanıyorsanız) Telegram. Bu sağlayıcılar verileri yalnızca talimatımızla işler. Bazıları yurt dışında olabilir; sözleşmesel güvenceler kullanırız. Üyelerin yazdığı metinler uygulama dilinize çevrilirken metin, yalnızca çeviri için Microsoft’un Azure Translator ya da Anthropic’in Claude hizmetine gönderilir; çeviri, aynı metin yeniden çevrilmesin diye bizde saklanır."
+          "body": "Hizmeti yürütmek için yalnızca talimatımızla çalışan şu sağlayıcıları kullanırız: Hetzner (sunucular, AB), Neon (veritabanı, AB), Cloudflare R2 (fotoğrafların gizli depolanması), Resend (e-posta gönderimi), Telegram (yalnızca Hitaba'yı Telegram üzerinden kullanırsanız; bildirimler ve Telegram Yıldızı ödemeleri için) ve çeviri için Google Gemini, Anthropic Claude ve Microsoft Azure Translator. Çeviriye yalnızca metin gönderilir; adınız ve iletişim bilgileriniz gönderilmez. Aynı metin yeniden çevrilmesin diye çeviriyi saklarız. Bazı sağlayıcılar verileri, standart sözleşme güvenceleriyle ülkeniz dışında işleyebilir. Verilerinizi satmayız, reklam göstermeyiz, reklam ya da analiz takipçisi kullanmayız."
         },
         "retention": {
           "title": "Saklama süresi",
@@ -1198,7 +1197,7 @@
         },
         "contact": {
           "title": "İletişim ve değişiklikler",
-          "body": "Bu politikadaki önemli değişiklikleri uygulama içinde duyurur, gerekiyorsa rızanızı yeniden isteriz."
+          "body": "Sorular ve talepler: support@hitaba.me. Bu politikadaki önemli değişiklikleri uygulamada duyurur, gerekirse yeniden onayınızı isteriz."
         }
       }
     },

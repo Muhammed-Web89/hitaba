@@ -1151,14 +1151,13 @@
   },
   "legal": {
     "version": "Version {version}",
-    "draftNotice": "Draft — must be reviewed by a lawyer (KVKK/GDPR and local law) before launch.",
     "privacy": {
       "title": "Privacy Policy",
       "intro": "Hitaba is a matchmaking platform for people who intend nikah. Because of this purpose we process personal and some sensitive data. This policy explains what we collect, why, who can see it and what your rights are.",
       "sections": {
         "controller": {
           "title": "Data controller",
-          "body": "[Company legal name], [address]. Contact for privacy matters: privacy@[domain]."
+          "body": "Hitaba (www.hitaba.me) is responsible for your data. Hitaba is run by its developer, the developer named on Hitaba's Google Play page. For any privacy question, request or complaint, write to support@hitaba.me. We reply within 30 days."
         },
         "data": {
           "title": "Data we collect",
@@ -1174,11 +1173,11 @@
         },
         "visibility": {
           "title": "Who can see what",
-          "body": "Other members see your profile without surname, exact age or contact details. A woman's photo is shown to a man only with her permission, once per permission and with a watermark. Photos are reviewed only by moderators of the same gender. Every chat is visible to moderators; a woman's wali can read her latest chat through a private link she controls."
+          "body": "Other members see your profile without surname, exact age or contact details. Photos are shown blurred and only with your consent; a member can unblur a photo for 3 minutes, and later views need your permission. Photos are reviewed only by moderators of the same gender. Every chat is visible to moderators; a woman's wali can read her latest chat through a private link she controls."
         },
         "processors": {
           "title": "Service providers",
-          "body": "Hosting, database, private file storage, email delivery and (if you use it) Telegram. These providers process data only on our instructions. Some may be located outside your country; we use contractual safeguards. When member texts are translated into your app language, the text is sent only for translation to Microsoft’s Azure Translator or Anthropic’s Claude service; the translation is stored by us so the same text is not translated again."
+          "body": "We use these service providers only to run the service and only on our instructions: Hetzner (servers, EU), Neon (database, EU), Cloudflare R2 (private photo storage), Resend (email delivery), Telegram (only if you use Hitaba through Telegram, for notifications and Telegram Stars payments), and Google Gemini, Anthropic Claude and Microsoft Azure Translator (translation). For translation only the text is sent, without your name or contact details; we store the translation so the same text is not translated again. Some providers may process data outside your country under their standard contractual safeguards. We do not sell your data, show ads or use advertising or analytics trackers."
         },
         "retention": {
           "title": "Retention",
@@ -1198,7 +1197,7 @@
         },
         "contact": {
           "title": "Contact and changes",
-          "body": "We will announce material changes to this policy in the app and ask for consent again when required."
+          "body": "Questions and requests: support@hitaba.me. We will announce material changes to this policy in the app and ask for consent again when required."
         }
       }
     },

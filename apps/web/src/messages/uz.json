@@ -1151,14 +1151,13 @@
   },
   "legal": {
     "version": "Versiya {version}",
-    "draftNotice": "Qoralama — ishga tushirishdan oldin yurist tomonidan (shaxsiy maʼlumotlar toʻgʻrisidagi qonun/GDPR) koʻrib chiqilishi kerak.",
     "privacy": {
       "title": "Maxfiylik siyosati",
       "intro": "Hitaba — nikoh niyatidagi insonlar uchun tanishuv platformasi. Shu maqsad tufayli biz shaxsiy va baʼzi maxsus toifadagi maʼlumotlarni qayta ishlaymiz. Ushbu siyosat nimani, nima uchun yigʻishimiz, kim koʻra olishi va huquqlaringizni tushuntiradi.",
       "sections": {
         "controller": {
           "title": "Maʼlumotlar operatori",
-          "body": "[Kompaniya nomi], [manzil]. Maxfiylik masalalari boʻyicha aloqa: privacy@[domen]."
+          "body": "Maʼlumotlaringiz uchun Hitaba (www.hitaba.me) javobgar. Hitabani uning Google Play sahifasida koʻrsatilgan dasturchisi boshqaradi. Maxfiylik boʻyicha har qanday savol, soʻrov yoki shikoyat uchun support@hitaba.me manziliga yozing. 30 kun ichida javob beramiz."
         },
         "data": {
           "title": "Yigʻiladigan maʼlumotlar",
@@ -1174,11 +1173,11 @@
         },
         "visibility": {
           "title": "Kim nimani koʻradi",
-          "body": "Boshqa aʼzolar anketangizni familiya, aniq yosh va aloqa maʼlumotlarisiz koʻradi. Ayolning surati erkakka faqat ayolning ruxsati bilan, har ruxsatda bir marta va suv belgisi bilan koʻrsatiladi. Suratlarni faqat bir xil jinsdagi moderatorlar tekshiradi. Har bir suhbat moderatorlarga ochiq; ayolning valiysi ayol boshqaradigan maxfiy havola orqali soʻnggi suhbatni oʻqiy oladi."
+          "body": "Boshqa aʼzolar profilingizni familiyangiz, aniq yoshingiz va aloqa maʼlumotlaringizsiz koʻradi. Rasmlar faqat roziligingiz bilan va xiralashtirilgan holda koʻrsatiladi; aʼzo rasmni 3 daqiqaga ochishi mumkin, keyingi koʻrishlar uchun sizning ruxsatingiz kerak. Rasmlarni faqat bir xil jinsdagi moderatorlar koʻrib chiqadi. Har bir suhbatni moderatorlar koʻra oladi; ayolning valiysi uning soʻnggi suhbatini ayol oʻzi boshqaradigan maxfiy havola orqali oʻqishi mumkin."
         },
         "processors": {
           "title": "Xizmat koʻrsatuvchilar",
-          "body": "Xosting, maʼlumotlar bazasi, maxfiy fayl ombori, email yuborish va (agar foydalansangiz) Telegram. Ular maʼlumotlarni faqat bizning koʻrsatmamiz bilan qayta ishlaydi. Baʼzilari xorijda boʻlishi mumkin; shartnomaviy kafolatlardan foydalanamiz. A’zolar yozgan matnlar ilova tilingizga tarjima qilinganda, matn faqat tarjima uchun Microsoft kompaniyasining Azure Translator yoki Anthropic kompaniyasining Claude xizmatiga yuboriladi; bir xil matn qayta tarjima qilinmasligi uchun tarjima bizda saqlanadi."
+          "body": "Xizmatni yuritish uchun faqat bizning koʻrsatmamiz bilan ishlaydigan quyidagi provayderlardan foydalanamiz: Hetzner (serverlar, YeI), Neon (maʼlumotlar bazasi, YeI), Cloudflare R2 (rasmlarni yopiq saqlash), Resend (xat yuborish), Telegram (faqat Hitabadan Telegram orqali foydalansangiz: bildirishnomalar va Telegram Stars toʻlovlari uchun) hamda tarjima uchun Google Gemini, Anthropic Claude va Microsoft Azure Translator. Tarjimaga faqat matn yuboriladi, ismingiz va aloqa maʼlumotlaringiz yuborilmaydi; bir xil matn qayta tarjima qilinmasligi uchun tarjimani saqlaymiz. Baʼzi provayderlar maʼlumotlarni standart shartnoma kafolatlari asosida mamlakatingizdan tashqarida qayta ishlashi mumkin. Biz maʼlumotlaringizni sotmaymiz, reklama koʻrsatmaymiz, reklama yoki tahlil kuzatuvchilaridan foydalanmaymiz."
         },
         "retention": {
           "title": "Saqlash muddati",
@@ -1198,7 +1197,7 @@
         },
         "contact": {
           "title": "Aloqa va oʻzgarishlar",
-          "body": "Ushbu siyosatdagi muhim oʻzgarishlarni ilovada eʼlon qilamiz va zarur boʻlsa roziligingizni qayta soʻraymiz."
+          "body": "Savol va soʻrovlar: support@hitaba.me. Ushbu siyosatdagi muhim oʻzgarishlarni ilovada eʼlon qilamiz va kerak boʻlsa qayta roziligingizni soʻraymiz."
         }
       }
     },
