@@ -169,7 +169,8 @@ function Match({ id }: { id: string }) {
         {error && <Notice tone="danger">{error}</Notice>}
       </Card>
 
-      {male && photoStage && (
+      {/* Kadının fotoğrafı yoksa görme/izin isteme bölümü anlamsız: gösterilmez. */}
+      {male && photoStage && m.other.hasPhoto && (
         <Card className="space-y-3 p-4">
           <h2 className="flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-wider text-ink-3">
             <Icon name="camera" size={15} className="text-brand-500" /> {t('photo.title')}

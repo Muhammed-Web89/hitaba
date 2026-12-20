@@ -326,7 +326,8 @@
     "readOnly": "Browse only",
     "revisitTitle": "Someone you passed earlier",
     "revisitText": "There are no new profiles. Would you like to look again at the ones you passed?",
-    "unfavorite": "Remove from saved"
+    "unfavorite": "Remove from saved",
+    "undoNothing": "There is no profile to bring back."
   },
   "profile": {
     "ageRange": "{range} years",
@@ -566,7 +567,8 @@
     "mahramWithdrawConfirm": "The number will be removed from the chat — the other side won't see it anymore. Continue?",
     "mahramWithdrawYes": "Yes, remove",
     "mahramWithdrawCancel": "Cancel",
-    "mahramWithdrawn": "Mahram number removed"
+    "mahramWithdrawn": "Mahram number removed",
+    "extendedNotice": "The chat has been extended."
   },
   "report": {
     "title": "Report or block",
@@ -661,7 +663,11 @@
     "blocked": "Blocked people",
     "blockedEmpty": "You haven't blocked anyone.",
     "unblock": "Unblock",
-    "blockedAt": "Blocked on {date}"
+    "blockedAt": "Blocked on {date}",
+    "documents": "Documents",
+    "childSafety": "Child safety",
+    "deleteAccountPage": "Account deletion page",
+    "contactSupport": "Support"
   },
   "wallet": {
     "balance": "Balance",

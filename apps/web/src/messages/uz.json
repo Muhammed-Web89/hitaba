@@ -326,7 +326,8 @@
     "readOnly": "Faqat koʻrish",
     "revisitTitle": "Avval oʻtkazib yuborgan anketangiz",
     "revisitText": "Yangi anketa qolmadi. Oʻtkazib yuborganlaringizni qayta koʻrib chiqasizmi?",
-    "unfavorite": "Saqlanganlardan olib tashlash"
+    "unfavorite": "Saqlanganlardan olib tashlash",
+    "undoNothing": "Qaytariladigan anketa yoʻq."
   },
   "profile": {
     "ageRange": "{range} yosh",
@@ -566,7 +567,8 @@
     "mahramWithdrawConfirm": "Raqam suhbatdan olib tashlanadi — qarshi tomon uni endi koʻrmaydi. Davom etasizmi?",
     "mahramWithdrawYes": "Ha, oʻchirish",
     "mahramWithdrawCancel": "Bekor qilish",
-    "mahramWithdrawn": "Mahram raqami olib tashlandi"
+    "mahramWithdrawn": "Mahram raqami olib tashlandi",
+    "extendedNotice": "Suhbat muddati uzaytirildi."
   },
   "report": {
     "title": "Shikoyat yoki bloklash",
@@ -661,7 +663,11 @@
     "blocked": "Bloklanganlar",
     "blockedEmpty": "Hech kimni bloklamagansiz.",
     "unblock": "Blokdan chiqarish",
-    "blockedAt": "{date} da bloklangan"
+    "blockedAt": "{date} da bloklangan",
+    "documents": "Hujjatlar",
+    "childSafety": "Bolalar xavfsizligi",
+    "deleteAccountPage": "Hisobni oʻchirish sahifasi",
+    "contactSupport": "Yordam xizmati"
   },
   "wallet": {
     "balance": "Balans",

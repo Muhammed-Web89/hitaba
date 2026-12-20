@@ -326,7 +326,8 @@
     "readOnly": "Yalnızca göz atma",
     "revisitTitle": "Daha önce geçtiğiniz bir aday",
     "revisitText": "Yeni aday kalmadı. Geçtiklerinizi tekrar değerlendirmek ister misiniz?",
-    "unfavorite": "Favorilerden çıkar"
+    "unfavorite": "Favorilerden çıkar",
+    "undoNothing": "Geri alınacak anket yok."
   },
   "profile": {
     "ageRange": "{range} yaş",
@@ -566,7 +567,8 @@
     "mahramWithdrawConfirm": "Numara sohbetten kaldırılacak — karşı taraf artık göremeyecek. Devam edilsin mi?",
     "mahramWithdrawYes": "Evet, sil",
     "mahramWithdrawCancel": "Vazgeç",
-    "mahramWithdrawn": "Mahrem numarası kaldırıldı"
+    "mahramWithdrawn": "Mahrem numarası kaldırıldı",
+    "extendedNotice": "Sohbet süresi uzatıldı."
   },
   "report": {
     "title": "Şikâyet veya engelle",
@@ -661,7 +663,11 @@
     "blocked": "Engellenenler",
     "blockedEmpty": "Kimseyi engellemediniz.",
     "unblock": "Engeli kaldır",
-    "blockedAt": "{date} tarihinde engellendi"
+    "blockedAt": "{date} tarihinde engellendi",
+    "documents": "Belgeler",
+    "childSafety": "Çocuk güvenliği",
+    "deleteAccountPage": "Hesap silme sayfası",
+    "contactSupport": "Destek"
   },
   "wallet": {
     "balance": "Bakiye",

@@ -20,7 +20,8 @@
     "reset-free": "tsx scripts/reset-free-connects.ts",
     "loadtest": "tsx scripts/loadtest.ts",
     "ratelimit": "tsx scripts/ratelimit.ts",
-    "db:status": "node scripts/prisma.mjs migrate status"
+    "db:status": "node scripts/prisma.mjs migrate status",
+    "review-demo": "tsx scripts/prepare-review-demo.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

@@ -11,7 +11,8 @@ import { TelegramDiagnostics } from '@/components/TelegramDiagnostics';
 import { ThemeSelector } from '@/components/ThemeToggle';
 import { GuideLink } from '@/components/guide/GuideLink';
 import { Button, Card, IconButton, Modal, PageLoader, SectionTitle, Toggle } from '@/components/ui';
-import { useRouter } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
+import { SUPPORT_EMAIL } from '@/content/site';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { useRelativeTime } from '@/lib/format';
@@ -20,6 +21,7 @@ export default function SettingsPage() {
   const t = useTranslations('settings');
   const tgl = useTranslations('guideLinks');
   const tc = useTranslations('common');
+  const tl = useTranslations('legal');
   const router = useRouter();
   const { me, signOut, refreshMe } = useAuth();
   const { data: p, mutate } = useSWR<OwnProfile>('/profile');
@@ -69,6 +71,27 @@ export default function SettingsPage() {
       </Card>
 
       <BlockedList />
+
+      <SectionTitle>{t('documents')}</SectionTitle>
+      <Card className="divide-y divide-line">
+        {(
+          [
+            ['/privacy', tl('privacy.title')],
+            ['/terms', tl('terms.title')],
+            ['/child-safety', t('childSafety')],
+            ['/delete-account', t('deleteAccountPage')],
+          ] as const
+        ).map(([href, label]) => (
+          <Link key={href} href={href} className="flex items-center justify-between gap-3 p-4 text-sm font-semibold hover:bg-surface-alt">
+            {label}
+            <span aria-hidden="true" className="flip-rtl text-ink-3">›</span>
+          </Link>
+        ))}
+        <a href={`mailto:${SUPPORT_EMAIL}`} className="flex items-center justify-between gap-3 p-4 text-sm hover:bg-surface-alt">
+          <span className="font-semibold">{t('contactSupport')}</span>
+          <span className="text-ink-3">{SUPPORT_EMAIL}</span>
+        </a>
+      </Card>
 
       <SectionTitle>{t('account')}</SectionTitle>
       <Card className="space-y-3 p-4">

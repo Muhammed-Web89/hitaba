@@ -112,8 +112,12 @@ function Feed() {
   async function undo() {
     const res = await api<{ profile: PublicProfile | null }>('/feed/undo', { method: 'POST' });
     if (res.profile) {
+      setError(null);
       setCard({ profile: res.profile, remaining: (card?.remaining ?? 0) + 1 });
       setFavorited(Boolean(res.profile.favorited));
+    } else {
+      // Geri alınacak anketa yoksa düğme sessiz kalmasın.
+      setError(t('undoNothing'));
     }
   }
 

@@ -62,6 +62,7 @@ export default function ChatPage({ params }: { params: Promise<{ id: string }> }
   const [error, setError] = useState<string | null>(null);
   const [warn, setWarn] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [extended, setExtended] = useState(false);
   const [watchersOpen, setWatchersOpen] = useState(false);
   const [dialog, setDialog] = useState<'mahram' | 'close' | 'report' | 'reopen' | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
@@ -275,7 +276,16 @@ export default function ChatPage({ params }: { params: Promise<{ id: string }> }
                   <MenuItem
                     icon="clock"
                     label={t('extend')}
-                    onClick={() => api<ChatSummary>(`/chats/${id}/extend`, { method: 'POST' }).then((c) => mutateChat(c, { revalidate: false }))}
+                    onClick={() =>
+                      api<ChatSummary>(`/chats/${id}/extend`, { method: 'POST' })
+                        .then((c) => {
+                          void mutateChat(c, { revalidate: false });
+                          // Sessizlik süresi sıfırlandı: düğme sessiz kalmasın, kısa bir onay gösterilir.
+                          setExtended(true);
+                          setTimeout(() => setExtended(false), 4000);
+                        })
+                        .catch((e) => setError(errorText(e)))
+                    }
                   />
                 )}
                 <MenuItem icon="flag" label={t('report')} onClick={() => setDialog('report')} />
@@ -330,6 +340,13 @@ export default function ChatPage({ params }: { params: Promise<{ id: string }> }
       </div>
 
       <footer className="glass border-t px-3 py-2" style={{ paddingBottom: 'max(8px, var(--app-safe-bottom))' }}>
+        {extended && (
+          <div className="mb-2">
+            <Notice tone="success" icon="check">
+              {t('extendedNotice')}
+            </Notice>
+          </div>
+        )}
         {chat.status === 'PAUSED' && (
           <div className="mb-2">
             <Notice tone="warning" icon="pause">

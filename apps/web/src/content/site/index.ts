@@ -39,4 +39,4 @@ export const fill = (s: string, vars: Record<string, number | string> = SITE_VAR
 
 export const TELEGRAM_BOT_URL = `https://t.me/${process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME ?? 'HitabaBot'}`;
 /** Destek e-postası tanımlıysa alt bilgide ve belgelerde gösterilir. */
-export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? '';
+export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'support@hitaba.me';

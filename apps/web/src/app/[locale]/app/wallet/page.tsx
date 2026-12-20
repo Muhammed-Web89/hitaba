@@ -131,7 +131,8 @@ export default function WalletPage() {
       ) : (
         packages.some((p) => p.promo === 'intro') && <p className="mt-3 text-center text-xs text-ink-3">{t('introNote')}</p>
       )}
-      {data.channelBonus && !data.channelBonus.claimed && (
+      {/* Kanal bonusu yalnızca Telegram'da alınabilir; Play sürümünde gösterilmez. */}
+      {!android && data.channelBonus && !data.channelBonus.claimed && (
         <ChannelBonusCard
           amount={data.channelBonus.amount}
           telegramLinked={data.channelBonus.telegramLinked}

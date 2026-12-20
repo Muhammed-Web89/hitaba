@@ -326,7 +326,8 @@
     "readOnly": "تصفح فقط",
     "revisitTitle": "ملف تجاوزته سابقًا",
     "revisitText": "لا توجد ملفات جديدة. هل تودّ إعادة النظر في الملفات التي تجاوزتها؟",
-    "unfavorite": "إزالة من المحفوظات"
+    "unfavorite": "إزالة من المحفوظات",
+    "undoNothing": "لا يوجد ملف لاستعادته."
   },
   "profile": {
     "ageRange": "{range} سنة",
@@ -566,7 +567,8 @@
     "mahramWithdrawConfirm": "سيُزال الرقم من المحادثة ولن يراه الطرف الآخر بعد الآن. هل تريد المتابعة؟",
     "mahramWithdrawYes": "نعم، احذف",
     "mahramWithdrawCancel": "إلغاء",
-    "mahramWithdrawn": "تم حذف رقم المحرم"
+    "mahramWithdrawn": "تم حذف رقم المحرم",
+    "extendedNotice": "تم تمديد المحادثة."
   },
   "report": {
     "title": "إبلاغ أو حظر",
@@ -661,7 +663,11 @@
     "blocked": "المحظورون",
     "blockedEmpty": "لم تحظر أحدًا.",
     "unblock": "إلغاء الحظر",
-    "blockedAt": "حُظر في {date}"
+    "blockedAt": "حُظر في {date}",
+    "documents": "المستندات",
+    "childSafety": "سلامة الأطفال",
+    "deleteAccountPage": "صفحة حذف الحساب",
+    "contactSupport": "الدعم"
   },
   "wallet": {
     "balance": "الرصيد",

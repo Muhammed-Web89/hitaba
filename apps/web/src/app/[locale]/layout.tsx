@@ -41,6 +41,9 @@ const themeScript = `var d=document.documentElement;d.dataset.theme='dark';try{i
  * oturum boyunca hatırlanır (sayfa geçişlerinde ve yönlendirmelerde hash kaybolabilir). Telefonda (iOS'ta webkit köprüsüyle), React ve SDK
  * yüklenmeyi beklemeden uygulama tam boya açılır ve aşağı çekince küçülme/kapanma kapatılır (yarım açılış görünmesin). Telegram'daysa SDK, React yüklenmeyi beklemeden hemen indirilmeye başlar.
  */
+/** Play (TWA) sürümü işareti ilk yüklemede kaydedilir; giriş yönlendirmesi ?twa=1'i düşürse de korunur (ücretli paketler gizli kalır). */
+const androidScript = `try{if(/[?&]twa=1/.test(location.search)||/^android-app:\\/\\/me\\.hitaba\\./.test(document.referrer))sessionStorage.setItem('hitaba.android','1')}catch(e){}`;
+
 const tgScript = `try{var W=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.performAction,X=window.TelegramWebviewProxy;if(location.hash.indexOf('tgWebAppData')>-1||X)sessionStorage.setItem('hitaba.tg','1');var m=/tgWebAppPlatform=([^&]+)/.exec(location.hash);if(m)sessionStorage.setItem('hitaba.tgp',m[1]);var P=X?function(e,v){X.postEvent(e,JSON.stringify(v))}:W&&sessionStorage.getItem('hitaba.tg')?function(e,v){W.postMessage(JSON.stringify({eventType:e,eventData:v}))}:0;if(P){[0,300,900].forEach(function(t){setTimeout(function(){P('web_app_expand')},t)});P('web_app_setup_swipe_behavior',{allow_vertical_swipe:false})}if(sessionStorage.getItem('hitaba.tg')){d.dataset.tg='1';var s=document.createElement('script');s.src='${TELEGRAM_SDK_URL}';s.id='tg-sdk';document.head.appendChild(s)}}catch(e){}`;
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
@@ -52,7 +55,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <html lang={locale} dir={RTL_LOCALES.includes(locale) ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <head>
         {API_ORIGIN && <link rel="preconnect" href={API_ORIGIN} crossOrigin="anonymous" />}
-        <script dangerouslySetInnerHTML={{ __html: themeScript + tgScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript + androidScript + tgScript }} />
       </head>
       <body className={`${fraunces.variable} ${manrope.variable} ${naskh.variable} antialiased`}>
         <NextIntlClientProvider>

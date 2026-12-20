@@ -17,6 +17,7 @@ import { ModerationService } from '../moderation/moderation.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { RealtimeService } from '../realtime/realtime.service';
+import { REVIEW_EMAILS } from '../config/production-checks';
 
 type ChatWithMatch = Chat & { match: Match };
 type MessageWithReactions = Message & { reactions: MessageReaction[] };
@@ -684,8 +685,10 @@ export class ChatService implements OnModuleInit {
   async runSilenceRules(now = new Date()) {
     const at = (h: number) => new Date(now.getTime() - hours(h));
 
+    // Google Play inceleme hesabının demo sohbeti sessizlikten kapanmaz, hatırlatma da almaz.
+    const notReview = { NOT: { match: { OR: [{ male: { email: { in: REVIEW_EMAILS } } }, { female: { email: { in: REVIEW_EMAILS } } }] } } };
     const toClose = await this.prisma.chat.findMany({
-      where: { status: 'ACTIVE', lastActivityAt: { lt: at(RULES.silenceAutoCloseHours) } },
+      where: { status: 'ACTIVE', lastActivityAt: { lt: at(RULES.silenceAutoCloseHours) }, ...notReview },
       include: { match: true },
     });
     for (const chat of toClose) await this.close(chat, 'SILENCE', null);
@@ -695,7 +698,7 @@ export class ChatService implements OnModuleInit {
       ['reminder1SentAt', RULES.silenceFirstReminderHours, 'silence_reminder_1'],
     ] as const) {
       const chats = await this.prisma.chat.findMany({
-        where: { status: 'ACTIVE', lastActivityAt: { lt: at(h) }, [field]: null },
+        where: { status: 'ACTIVE', lastActivityAt: { lt: at(h) }, [field]: null, ...notReview },
         include: { match: true },
       });
       for (const chat of chats) {

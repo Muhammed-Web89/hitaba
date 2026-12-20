@@ -326,7 +326,8 @@
     "readOnly": "Только просмотр",
     "revisitTitle": "Вы уже пропускали эту анкету",
     "revisitText": "Новых анкет пока нет. Хотите ещё раз посмотреть пропущенные?",
-    "unfavorite": "Убрать из сохранённых"
+    "unfavorite": "Убрать из сохранённых",
+    "undoNothing": "Нет анкеты, которую можно вернуть."
   },
   "profile": {
     "ageRange": "{range} лет",
@@ -566,7 +567,8 @@
     "mahramWithdrawConfirm": "Номер будет убран из чата — собеседник больше его не увидит. Продолжить?",
     "mahramWithdrawYes": "Да, удалить",
     "mahramWithdrawCancel": "Отмена",
-    "mahramWithdrawn": "Номер махрама удалён"
+    "mahramWithdrawn": "Номер махрама удалён",
+    "extendedNotice": "Срок чата продлён."
   },
   "report": {
     "title": "Жалоба или блокировка",
@@ -661,7 +663,11 @@
     "blocked": "Заблокированные",
     "blockedEmpty": "Вы никого не блокировали.",
     "unblock": "Разблокировать",
-    "blockedAt": "Заблокирован {date}"
+    "blockedAt": "Заблокирован {date}",
+    "documents": "Документы",
+    "childSafety": "Безопасность детей",
+    "deleteAccountPage": "Страница удаления аккаунта",
+    "contactSupport": "Служба поддержки"
   },
   "wallet": {
     "balance": "Баланс",

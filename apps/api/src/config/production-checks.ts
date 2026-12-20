@@ -19,6 +19,10 @@ export interface ProductionEnv {
 export const DEMO_EMAIL_DOMAIN = '@hitaba.dev';
 /** Google Play inceleme hesabı: giriş yapabilir ama hiçbir kullanıcının akışında görünmez. */
 export const REVIEW_EMAIL = 'review@hitaba.me';
+/** İnceleme hesabının demo sohbet ortağı: kimse giriş yapmaz, yalnızca inceleme hesabıyla açık bir sohbeti vardır. */
+export const REVIEW_PARTNER_EMAIL = 'review-partner@hitaba.me';
+/** Akışlarda gösterilmeyen ve otomatik sohbet kapatmadan muaf tutulan inceleme hesapları. */
+export const REVIEW_EMAILS = [REVIEW_EMAIL, REVIEW_PARTNER_EMAIL];
 
 /**
  * Üretimde güvensiz yapılandırmayla açılmayı reddeder. Hepsi bir arada raporlanır.

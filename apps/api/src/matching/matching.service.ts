@@ -2,7 +2,7 @@ import { BadRequestException, ForbiddenException, Injectable, NotFoundException 
 import type { Chat, ChatStatus, Match, Prisma, Profile, User } from '@prisma/client';
 import { RULES, type FeedCard, type FeedFilter, type MatchSummary, type PublicProfile } from '@hitaba/shared';
 import { hours } from '../common/time';
-import { REVIEW_EMAIL } from '../config/production-checks';
+import { REVIEW_EMAILS } from '../config/production-checks';
 import { NotificationsService } from '../notifications/notifications.service';
 import { notBlockedWith } from '../blocks/blocks.module';
 import { PrismaService } from '../prisma/prisma.service';
@@ -76,7 +76,7 @@ export class MatchingService {
       id: { not: viewer.id },
       role: 'USER',
       status: 'APPROVED',
-      OR: [{ email: null }, { email: { not: REVIEW_EMAIL } }],
+      OR: [{ email: null }, { email: { notIn: REVIEW_EMAILS } }],
       gender: viewer.gender === 'MALE' ? 'FEMALE' : 'MALE',
       profile: { is: profile },
       likesReceived: { none: { fromId: viewer.id } },
