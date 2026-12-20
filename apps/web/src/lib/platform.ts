@@ -9,7 +9,8 @@ export function isAndroidApp(): boolean {
   try {
     if (
       new URLSearchParams(window.location.search).has("twa") ||
-      document.referrer.startsWith("android-app://me.hitaba.app")
+      document.referrer.startsWith("android-app://me.hitaba.app") ||
+      document.referrer.startsWith("android-app://me.hitaba.family")
     ) {
       sessionStorage.setItem(KEY, "1");
     }

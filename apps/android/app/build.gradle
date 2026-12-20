@@ -12,11 +12,11 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId 'me.hitaba.app'
+        applicationId 'me.hitaba.family'
         minSdk 24
         targetSdk 36
-        versionCode 2
-        versionName '1.0.1'
+        versionCode 1
+        versionName '1.0.0'
         manifestPlaceholders = [host: 'www.hitaba.me', startUrl: 'https://www.hitaba.me/app?twa=1']
     }
 
