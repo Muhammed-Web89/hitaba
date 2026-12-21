@@ -19,6 +19,29 @@ services:
     restart: unless-stopped
     env_file: /opt/hitaba-secrets/api.env
     expose: ["4000"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  # Canlı veritabanı. Yalnızca iç ağdan erişilir, dışarıya port açılmaz. Şifre: /opt/hitaba-secrets/db.env
+  # Yedek: backup.sh (her gece, /opt/hitaba-backups + R2'de şifreli kopya).
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    env_file: /opt/hitaba-secrets/db.env
+    environment:
+      POSTGRES_USER: hitaba
+      POSTGRES_DB: hitaba
+      POSTGRES_INITDB_ARGS: --locale=C.UTF-8 --encoding=UTF8 --data-checksums
+    command: postgres -c shared_buffers=256MB -c effective_cache_size=1GB -c max_connections=50 -c timezone=GMT -c random_page_cost=1.1
+    shm_size: 128mb
+    stop_grace_period: 1m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hitaba -d hitaba -h 127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - db_data:/var/lib/postgresql
 
   # Amanah Partners (Next.js) — kod /opt/sites/Amanah-Partners altında
   amanah:
@@ -40,5 +63,6 @@ services:
     depends_on: [web, api, amanah]
 
 volumes:
+  db_data:
   caddy_data:
   caddy_config:
