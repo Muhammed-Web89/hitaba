@@ -73,14 +73,18 @@ async function refreshTokens(): Promise<boolean> {
     body: JSON.stringify({ refreshToken }),
   })
     .then(async (res) => {
-      if (!res.ok) {
+      if (res.status === 401 || res.status === 403) {
         tokens.clear();
         return false;
       }
+      // Sunucu/veritabanı arızası oturumu silmez; token'lar durur, sonra yeniden denenir.
+      if (!res.ok) throw new ApiError(503, 'request_failed');
       tokens.set(await res.json());
       return true;
     })
-    .catch(() => false)
+    .catch((e) => {
+      throw e instanceof ApiError ? e : new ApiError(503, 'request_failed');
+    })
     .finally(() => {
       refreshing = null;
     });
